@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 import PyPDF2
+from question_classifier import classify_questions
 
 
 def extract_questions(pdf_path: str) -> list:
@@ -90,6 +91,10 @@ def main():
     try:
         print(f"Extracting from: {pdf_path}")
         questions = extract_questions(pdf_path)
+
+        # Lab 5: Classify questions (grade, subject, topic, difficulty)
+        print(f"Classifying {len(questions)} questions...")
+        questions = classify_questions(questions)
 
         # Save to output
         output_path = Path('output/questions.json')
