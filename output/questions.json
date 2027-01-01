@@ -1,0 +1,56 @@
+{
+  "source_pdf": "input/sample_input_grade4_math_with_diagram.pdf",
+  "total_questions": 2,
+  "questions": [
+    {
+      "id": 1,
+      "original_number": "1",
+      "text": "There are eighty-six thousand four hundred seconds in a day. How else could this number be",
+      "page": 1,
+      "options": [
+        {
+          "label": "A",
+          "text": "80,064"
+        },
+        {
+          "label": "B",
+          "text": "80,640"
+        },
+        {
+          "label": "C",
+          "text": "86,400"
+        },
+        {
+          "label": "D",
+          "text": "86,404"
+        }
+      ],
+      "has_diagram": false
+    },
+    {
+      "id": 2,
+      "original_number": "2",
+      "text": "How many vertices does this pyramid have?",
+      "page": 1,
+      "options": [
+        {
+          "label": "A",
+          "text": "4"
+        },
+        {
+          "label": "B",
+          "text": "5"
+        },
+        {
+          "label": "C",
+          "text": "6"
+        },
+        {
+          "label": "D",
+          "text": "8"
+        }
+      ],
+      "has_diagram": true
+    }
+  ]
+}
