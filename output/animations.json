@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "total_animations": 2,
+  "animations": [
+    {
+      "question_id": 1,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "There are eighty-six thousand four hundred seconds in a day. How else could this number be",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "80,064"
+            },
+            {
+              "label": "B",
+              "text": "80,640"
+            },
+            {
+              "label": "C",
+              "text": "86,400"
+            },
+            {
+              "label": "D",
+              "text": "86,404"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 2,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "How many vertices does this pyramid have?",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "4"
+            },
+            {
+              "label": "B",
+              "text": "5"
+            },
+            {
+              "label": "C",
+              "text": "6"
+            },
+            {
+              "label": "D",
+              "text": "8"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": true,
+      "diagram_hint": "pyramid"
+    }
+  ]
+}
