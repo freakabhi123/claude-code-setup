@@ -13,6 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```
 src/
 ├── pdf_extractor.py      # PDF → structured data (questions, answers, diagrams)
+├── question_classifier.py # Classify questions by grade, subject, topic, difficulty (Lab 5)
 ├── question_validator.py # QA against source PDFs, flag uncertain results
 ├── animation_generator.py # Structured questions → SVG animation instructions
 ├── solution_generator.py # Generate solution HTML page for each question
@@ -71,7 +72,7 @@ Each lab introduces one Claude Code concept + one implementation task:
 - **Lab 3:** Permissions, hooks, validation workflow (done)
 - **Lab 4:** Skills, parallel execution, animation generation (done)
 - **Lab 4b:** Solution generation for each extracted question (done)
-- **Lab 5:** Git worktrees, subagent-driven refactoring
+- **Lab 5:** Git worktrees, subagent-driven refactoring, question classification (done)
 - **Lab 6:** MCP configuration, Agent SDK integration
 - **Lab 7:** Headless execution, plugin architecture
 
@@ -96,17 +97,74 @@ Each lab introduces one Claude Code concept + one implementation task:
   "has_diagram": true,
   "diagram_description": "A rectangle divided into fourths",
   "extraction_confidence": 0.95,
+  "grade": "4",
+  "subject": "Math",
+  "topic": "Place Value",
+  "difficulty": "medium",
+  "classification_confidence": 0.85,
   "flags": []
 }
 ```
+
+## Classification Rules (Lab 5)
+
+Each question is automatically classified by:
+
+### Grade Detection
+- Regex patterns match "grade 4", "class 4", "SOF" (School of First)
+- Returns: "1", "2", "3", "4", "5", or "unknown"
+- **Confidence reduction:** 0.5x if grade unknown
+
+### Subject Detection
+- Keyword-based matching (case-insensitive):
+  - **Math:** number, fraction, decimal, percentage, multiplication, division, geometry, pyramid, angle, distance, time, clock
+  - **English:** grammar, verb, noun, sentence, spelling, reading
+  - **Science:** biology, physics, chemistry, atom, cell, energy, force
+  - **Social Studies:** history, geography, culture, civics, government
+- Returns: Subject name or "Unknown"
+- **Confidence reduction:** 0.6x if subject unknown
+
+### Topic Detection
+- Context-specific patterns:
+  - **Place Value:** place value, thousand, hundred, tens, ones, digit, standard form
+  - **Fractions:** fraction, half, quarter, denominator, numerator
+  - **Multiplication:** multiply, times, product, groups of
+  - **Division:** divide, split, share, each
+  - **Time:** clock, hour, minute, second, am/pm
+  - **Geometry:** shape, pyramid, square, triangle, angle, vertex, protractor
+  - **Measurement:** meter, kilometer, length, distance, height, area
+  - **Data & Charts:** chart, graph, table, data, bar chart, picture graph
+- Returns: Topic name or "{Subject} - General"
+- **Confidence reduction:** 0.7x if general topic
+
+### Difficulty Detection
+- Complexity scoring based on language cues:
+  - **Multi-step indicators:** "then", "next", "also", "finally", "after" (1 point each)
+  - **Comparison/analysis:** "compare", "choose", "which", "best" (1.5 points each)
+  - **Reasoning required:** "why", "how", "explain", "reason", "because" (2 points each)
+- Scoring thresholds:
+  - **Easy:** score < 1
+  - **Medium:** score 1-2
+  - **Hard:** score >= 3
+
+### Classification Confidence
+- Starts at 1.0 (100%)
+- Multiply by reduction factors for each unknown/uncertain field
+- Formula: `confidence = 1.0 × grade_factor × subject_factor × topic_factor`
+- Range: 0.0-1.0 (0%-100%)
+- **Interpretation:**
+  - 0.8-1.0: High confidence (grade, subject, topic detected)
+  - 0.4-0.7: Medium confidence (some fields uncertain)
+  - 0.0-0.3: Low confidence (multiple unknowns, needs review)
 
 ## Key Files to Know
 
 - `.claude/settings.json` — Hooks for auto-validation, MCP server config, permissions
 - `CLAUDE.md` — This file; update as labs add commands and architecture
 - `output/validation_report.md` — Human review log; flagged extraction issues
+- `output/questions.json` — Extracted and classified questions
 - `tests/` — Test each module after implementation; run before commits
 
-## Next: Lab 2
+## Next: Lab 6
 
-Read the sample PDF, design extraction logic, set up Python environment and basic CLI command.
+MCP configuration and Agent SDK integration for autonomous refinement of classifications.
