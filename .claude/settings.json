@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python src/question_validator.py output/questions.json --source input/sample_input_grade4_math_with_diagram.pdf 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
