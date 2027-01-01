@@ -25,7 +25,12 @@
           "text": "86,404"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Place Value",
+      "difficulty": "medium",
+      "classification_confidence": 0.5
     },
     {
       "id": 2,
@@ -50,7 +55,12 @@
           "text": "9"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "Division",
+      "difficulty": "medium",
+      "classification_confidence": 0.3
     },
     {
       "id": 3,
@@ -75,7 +85,12 @@
           "text": "3 tens 2 ones"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "Place Value",
+      "difficulty": "easy",
+      "classification_confidence": 0.3
     },
     {
       "id": 4,
@@ -100,7 +115,12 @@
           "text": "11"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "Division",
+      "difficulty": "hard",
+      "classification_confidence": 0.3
     },
     {
       "id": 5,
@@ -125,7 +145,12 @@
           "text": "2"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "hard",
+      "classification_confidence": 0.21
     },
     {
       "id": 6,
@@ -150,7 +175,12 @@
           "text": "34"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Math - General",
+      "difficulty": "easy",
+      "classification_confidence": 0.35
     },
     {
       "id": 7,
@@ -175,7 +205,12 @@
           "text": "8"
         }
       ],
-      "has_diagram": true
+      "has_diagram": true,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "classification_confidence": 0.5
     },
     {
       "id": 8,
@@ -200,7 +235,12 @@
           "text": "45"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Math - General",
+      "difficulty": "easy",
+      "classification_confidence": 0.35
     },
     {
       "id": 9,
@@ -225,7 +265,12 @@
           "text": "990 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 10,
@@ -250,7 +295,12 @@
           "text": "(454 + 2) \u00d7 3 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 11,
@@ -275,7 +325,12 @@
           "text": "163, 275, 234, 147"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 12,
@@ -300,7 +355,12 @@
           "text": "1 : 60 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Time",
+      "difficulty": "easy",
+      "classification_confidence": 0.5
     },
     {
       "id": 13,
@@ -325,7 +385,12 @@
           "text": "Cup 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 14,
@@ -350,7 +415,12 @@
           "text": "Multiply by two, then subtract 1 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Multiplication",
+      "difficulty": "hard",
+      "classification_confidence": 0.5
     },
     {
       "id": 15,
@@ -375,7 +445,12 @@
           "text": "30 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 16,
@@ -400,7 +475,12 @@
           "text": "12 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Math - General",
+      "difficulty": "easy",
+      "classification_confidence": 0.35
     },
     {
       "id": 17,
@@ -425,7 +505,12 @@
           "text": "18 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 18,
@@ -450,7 +535,12 @@
           "text": "39 1"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "General",
+      "difficulty": "medium",
+      "classification_confidence": 0.21
     },
     {
       "id": 19,
@@ -475,7 +565,12 @@
           "text": "24 2"
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Unknown",
+      "topic": "Division",
+      "difficulty": "medium",
+      "classification_confidence": 0.3
     },
     {
       "id": 20,
@@ -500,7 +595,12 @@
           "text": "The number of eggs produced in May was less than in March."
         }
       ],
-      "has_diagram": false
+      "has_diagram": false,
+      "grade": "unknown",
+      "subject": "Math",
+      "topic": "Data & Charts",
+      "difficulty": "medium",
+      "classification_confidence": 0.5
     }
   ]
 }
