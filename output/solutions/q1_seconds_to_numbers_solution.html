@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detective Math Lab: Seconds-to-Numbers Mystery - Solution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fef3c7 0%, #dbeafe 50%, #fce7f3 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-slide { animation: slideIn 0.6s ease-out forwards; }
+    .animate-pulse { animation: pulse 1.5s infinite; }
+    .animate-bounce { animation: bounce 1s infinite; }
+  </style>
+</head>
+<body class="text-slate-800">
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- Header -->
+    <header class="bg-white rounded-3xl shadow-lg border-3 border-amber-300 p-6">
+      <div class="flex items-start gap-4 mb-3">
+        <span class="text-5xl">🔢</span>
+        <div class="flex-1">
+          <h1 class="text-3xl font-bold text-slate-900">Detective Math Lab: The Seconds-to-Numbers Mystery</h1>
+          <p class="text-lg font-semibold text-slate-600 mt-1">Grade 4 • Place Value & Number Representation</p>
+        </div>
+      </div>
+      <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mt-4">
+        <p class="text-lg font-bold text-slate-900">
+          "There are <strong class="text-amber-700">eighty-six thousand four hundred</strong> seconds in a day. How else could this number be written?"
+        </p>
+      </div>
+    </header>
+
+    <!-- Question Card with All Options -->
+    <section class="bg-white rounded-2xl shadow-md border-2 border-sky-200 p-6">
+      <h2 class="text-2xl font-bold text-sky-900 mb-4">📋 All Answer Choices</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-4 rounded-xl border-2 border-slate-300 bg-slate-50 cursor-default">
+          <span class="font-display font-bold text-lg text-slate-900">A:</span> 80,064
+        </div>
+        <div class="p-4 rounded-xl border-2 border-slate-300 bg-slate-50 cursor-default">
+          <span class="font-display font-bold text-lg text-slate-900">B:</span> 80,640
+        </div>
+        <div class="p-4 rounded-xl border-3 border-emerald-500 bg-emerald-50 shadow-md">
+          <span class="font-display font-bold text-lg text-emerald-700">C:</span> <span class="text-emerald-700 font-bold">86,400</span> ✅ CORRECT
+        </div>
+        <div class="p-4 rounded-xl border-2 border-slate-300 bg-slate-50 cursor-default">
+          <span class="font-display font-bold text-lg text-slate-900">D:</span> 86,404
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Convert Words to Place Value -->
+    <section class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl shadow-md border-2 border-orange-300 p-6 animate-slide">
+      <h2 class="text-2xl font-bold text-orange-950 mb-4">🎯 Step 1: Break Down the Word Form</h2>
+      <p class="text-slate-800 font-semibold mb-4">
+        "<strong>Eighty-six thousand four hundred</strong>" tells us the place value structure:
+      </p>
+
+      <div class="bg-white rounded-xl p-4 border-l-4 border-orange-400 mb-4">
+        <div class="grid grid-cols-4 gap-3 text-center font-display font-bold">
+          <div>
+            <div class="text-3xl text-orange-700">86</div>
+            <div class="text-xs text-slate-600">Thousands</div>
+          </div>
+          <div class="text-2xl text-slate-400">+</div>
+          <div>
+            <div class="text-3xl text-sky-700">400</div>
+            <div class="text-xs text-slate-600">Ones</div>
+          </div>
+          <div class="text-2xl text-slate-400">=</div>
+        </div>
+      </div>
+
+      <div class="bg-orange-100 rounded-xl p-4 border-2 border-orange-400 text-center">
+        <div class="font-display font-bold text-4xl text-orange-800">86,400</div>
+        <p class="text-sm text-orange-900 font-bold mt-2">That's <strong>86 groups of 1,000</strong> plus <strong>4 hundreds</strong></p>
+      </div>
+    </section>
+
+    <!-- Step 2: Why Other Answers Are Wrong -->
+    <section class="space-y-3 mb-6">
+      <h2 class="text-2xl font-bold text-slate-900">❌ Why the Other Answers Don't Work</h2>
+
+      <!-- Answer A -->
+      <div class="bg-rose-50 rounded-xl border-2 border-rose-300 p-4">
+        <div class="font-display font-bold text-rose-900 text-lg mb-2">A: 80,064 — Trap!</div>
+        <p class="text-slate-800 font-semibold">This mixes up <strong>80</strong> thousands with <strong>64</strong> ones.</p>
+        <p class="text-sm text-slate-700 mt-1">Word form: "eighty thousand sixty-four" — NOT "eighty-six thousand four hundred"</p>
+      </div>
+
+      <!-- Answer B -->
+      <div class="bg-rose-50 rounded-xl border-2 border-rose-300 p-4">
+        <div class="font-display font-bold text-rose-900 text-lg mb-2">B: 80,640 — Another Trap!</div>
+        <p class="text-slate-800 font-semibold">This gives us <strong>80</strong> thousands and <strong>640</strong> ones.</p>
+        <p class="text-sm text-slate-700 mt-1">Word form: "eighty thousand six hundred forty" — Still wrong!</p>
+      </div>
+
+      <!-- Answer D -->
+      <div class="bg-rose-50 rounded-xl border-2 border-rose-300 p-4">
+        <div class="font-display font-bold text-rose-900 text-lg mb-2">D: 86,404 — Off by Just a Bit!</div>
+        <p class="text-slate-800 font-semibold">This adds an extra <strong>4</strong> at the end (86,404 instead of 86,400).</p>
+        <p class="text-sm text-slate-700 mt-1">Word form: "eighty-six thousand four hundred <strong>four</strong>" — The problem says just "four hundred," not "four hundred four"</p>
+      </div>
+    </section>
+
+    <!-- Step 3: Visual Place Value Chart -->
+    <section class="bg-sky-50 rounded-2xl shadow-md border-2 border-sky-300 p-6">
+      <h2 class="text-2xl font-bold text-sky-950 mb-4">📊 Singapore Math Place Value Chart</h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-center border-collapse">
+          <tr class="bg-sky-200">
+            <th class="border-2 border-sky-400 p-3 font-display font-bold">Ten Thousands</th>
+            <th class="border-2 border-sky-400 p-3 font-display font-bold">Thousands</th>
+            <th class="border-2 border-sky-400 p-3 font-display font-bold">Hundreds</th>
+            <th class="border-2 border-sky-400 p-3 font-display font-bold">Tens</th>
+            <th class="border-2 border-sky-400 p-3 font-display font-bold">Ones</th>
+          </tr>
+          <tr class="bg-white text-2xl font-display font-bold">
+            <td class="border-2 border-sky-300 p-3 text-amber-700">8</td>
+            <td class="border-2 border-sky-300 p-3 text-orange-700">6</td>
+            <td class="border-2 border-sky-300 p-3 text-emerald-700">4</td>
+            <td class="border-2 border-sky-300 p-3 text-slate-400">0</td>
+            <td class="border-2 border-sky-300 p-3 text-slate-400">0</td>
+          </tr>
+          <tr class="bg-amber-100 text-sm font-bold">
+            <td class="border-2 border-sky-300 p-2">8 × 10,000</td>
+            <td class="border-2 border-sky-300 p-2">6 × 1,000</td>
+            <td class="border-2 border-sky-300 p-2">4 × 100</td>
+            <td class="border-2 border-sky-300 p-2">0 × 10</td>
+            <td class="border-2 border-sky-300 p-2">0 × 1</td>
+          </tr>
+          <tr class="bg-sky-100 text-sm font-bold">
+            <td class="border-2 border-sky-300 p-2">80,000</td>
+            <td class="border-2 border-sky-300 p-2">6,000</td>
+            <td class="border-2 border-sky-300 p-2">400</td>
+            <td class="border-2 border-sky-300 p-2">0</td>
+            <td class="border-2 border-sky-300 p-2">0</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 border-2 border-sky-300 mt-4 text-center">
+        <p class="text-slate-700 font-bold">80,000 + 6,000 + 400 + 0 + 0 = <span class="font-display text-3xl text-emerald-700">86,400</span></p>
+      </div>
+    </section>
+
+    <!-- Final Answer Box -->
+    <section class="bg-gradient-to-r from-emerald-100 to-teal-100 rounded-3xl shadow-lg border-4 border-emerald-500 p-6">
+      <div class="text-center">
+        <div class="text-6xl mb-3">✅</div>
+        <h2 class="text-3xl font-display font-bold text-emerald-950 mb-2">Correct Answer: C</h2>
+        <div class="bg-white rounded-2xl p-4 border-2 border-emerald-400 inline-block mb-4">
+          <div class="font-display font-bold text-5xl text-emerald-700">86,400</div>
+        </div>
+        <p class="text-lg font-bold text-emerald-900">
+          "Eighty-six thousand four hundred" = <strong>86,400</strong>
+        </p>
+        <div class="mt-4 text-sm font-bold text-emerald-800 bg-white rounded-xl p-3">
+          💡 <strong>Test-Day Tip:</strong> Always match word form digit-by-digit with the place value chart. Watch out for tricks in the tens and ones places!
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
