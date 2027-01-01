@@ -57,10 +57,10 @@
       ],
       "has_diagram": false,
       "grade": "unknown",
-      "subject": "Unknown",
+      "subject": "Math",
       "topic": "Division",
       "difficulty": "medium",
-      "classification_confidence": 0.3
+      "classification_confidence": 1.0
     },
     {
       "id": 3,
@@ -90,7 +90,7 @@
       "subject": "Unknown",
       "topic": "Place Value",
       "difficulty": "easy",
-      "classification_confidence": 0.3
+      "classification_confidence": 0.6
     },
     {
       "id": 4,
@@ -119,8 +119,8 @@
       "grade": "unknown",
       "subject": "Unknown",
       "topic": "Division",
-      "difficulty": "hard",
-      "classification_confidence": 0.3
+      "difficulty": "medium",
+      "classification_confidence": 0.6
     },
     {
       "id": 5,
@@ -149,8 +149,8 @@
       "grade": "unknown",
       "subject": "Unknown",
       "topic": "General",
-      "difficulty": "hard",
-      "classification_confidence": 0.21
+      "difficulty": "medium",
+      "classification_confidence": 0.42
     },
     {
       "id": 6,
@@ -180,7 +180,7 @@
       "subject": "Math",
       "topic": "Math - General",
       "difficulty": "easy",
-      "classification_confidence": 0.35
+      "classification_confidence": 0.7
     },
     {
       "id": 7,
@@ -240,7 +240,7 @@
       "subject": "Math",
       "topic": "Math - General",
       "difficulty": "easy",
-      "classification_confidence": 0.35
+      "classification_confidence": 0.7
     },
     {
       "id": 9,
@@ -270,7 +270,7 @@
       "subject": "Unknown",
       "topic": "General",
       "difficulty": "medium",
-      "classification_confidence": 0.21
+      "classification_confidence": 0.42
     },
     {
       "id": 10,
@@ -300,7 +300,7 @@
       "subject": "Unknown",
       "topic": "General",
       "difficulty": "medium",
-      "classification_confidence": 0.21
+      "classification_confidence": 0.42
     },
     {
       "id": 11,
@@ -327,10 +327,10 @@
       ],
       "has_diagram": false,
       "grade": "unknown",
-      "subject": "Unknown",
+      "subject": "Math",
       "topic": "General",
       "difficulty": "medium",
-      "classification_confidence": 0.21
+      "classification_confidence": 0.7
     },
     {
       "id": 12,
@@ -389,8 +389,8 @@
       "grade": "unknown",
       "subject": "Unknown",
       "topic": "General",
-      "difficulty": "medium",
-      "classification_confidence": 0.21
+      "difficulty": "easy",
+      "classification_confidence": 0.42
     },
     {
       "id": 14,

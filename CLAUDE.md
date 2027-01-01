@@ -12,12 +12,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```
 src/
-├── pdf_extractor.py      # PDF → structured data (questions, answers, diagrams)
-├── question_classifier.py # Classify questions by grade, subject, topic, difficulty (Lab 5)
-├── question_validator.py # QA against source PDFs, flag uncertain results
-├── animation_generator.py # Structured questions → SVG animation instructions
-├── solution_generator.py # Generate solution HTML page for each question
-└── utils.py              # Common parsing, JSON schema, logging
+├── pdf_extractor.py           # PDF → structured data (questions, answers, diagrams)
+├── question_classifier.py     # Classify questions by grade, subject, topic, difficulty (Lab 5)
+├── question_validator.py      # QA against source PDFs, flag uncertain results
+├── animation_generator.py     # Structured questions → SVG animation instructions
+├── solution_generator.py      # Generate solution HTML page for each question
+├── question_bank_connector.py # MCP server exposing question bank to agents (Lab 6)
+├── refine_agent.py            # Autonomous agent for improving classifications (Lab 6)
+└── utils.py                   # Common parsing, JSON schema, logging
 
 input/                     # Exam PDFs (never modified)
 output/
@@ -57,6 +59,7 @@ python src/pdf_extractor.py input/sample_input_grade4_math_with_diagram.pdf     
 python src/question_validator.py output/questions.json                             # Lab 3: Validate
 python src/animation_generator.py output/questions.json                            # Lab 4: Animate
 python src/solution_generator.py output/questions.json                             # Lab 4b: Solutions
+python src/refine_agent.py                                                         # Lab 6: Refine with MCP
 
 # Run tests
 pytest tests/test_pdf_extractor.py -v
@@ -73,7 +76,7 @@ Each lab introduces one Claude Code concept + one implementation task:
 - **Lab 4:** Skills, parallel execution, animation generation (done)
 - **Lab 4b:** Solution generation for each extracted question (done)
 - **Lab 5:** Git worktrees, subagent-driven refactoring, question classification (done)
-- **Lab 6:** MCP configuration, Agent SDK integration
+- **Lab 6:** MCP configuration, Agent SDK integration for autonomous refinement (done)
 - **Lab 7:** Headless execution, plugin architecture
 
 ## JSON Question Schema (Lab 1 Design)
@@ -165,6 +168,63 @@ Each question is automatically classified by:
 - `output/questions.json` — Extracted and classified questions
 - `tests/` — Test each module after implementation; run before commits
 
-## Next: Lab 6
+## Lab 6: MCP Configuration & Agent SDK Integration
 
-MCP configuration and Agent SDK integration for autonomous refinement of classifications.
+**Concept:** Model Context Protocol (MCP) servers expose tools that autonomous agents can use via standard protocol.
+
+**Problem:** 12 questions have "Unknown" subject; 15 questions have <0.5 confidence. Lab 5 classified them but accuracy is low. Manual refinement doesn't scale.
+
+**Solution:** Build an MCP server that agents can query to autonomously improve classifications.
+
+### MCP Server: question_bank_connector.py
+
+Exposes question bank to agents via standard tools:
+
+- `get_questions(filters)` — Fetch questions by subject/confidence range
+- `get_low_confidence(threshold)` — Find questions needing improvement
+- `update_classification(...)` — Refine classifications persistently
+- `analyze_question(id)` — Deep analysis with suggestions
+- `get_statistics()` — Overall accuracy metrics
+
+**Key pattern:** Agent → MCP Client → question_bank_connector.py → questions.json
+
+### Refinement Agent: refine_agent.py
+
+Demonstrates autonomous improvement workflow:
+
+1. **Connect to MCP server** — Access question_bank_connector
+2. **Fetch low-confidence questions** — threshold < 0.4
+3. **Analyze each question** — Check for keywords, multi-step indicators
+4. **Propose improvements** — Enhanced subject/difficulty detection
+5. **Update via MCP** — Persist changes to questions.json
+6. **Report results** — Show confidence improvements
+
+**Example run result:**
+```
+Before: Average confidence 0.41
+After:  Average confidence 0.49
+Improved: 5 questions (Q8, Q9, Q10, Q11, Q13)
+  Q11: Unknown => Math (confidence 0.21 => 0.70)
+```
+
+### Configuration: .claude/settings.json
+
+```json
+{
+  "enableAllProjectMcpServers": true,
+  "hooks": { ... }
+}
+```
+
+### Workflow (Production)
+
+1. Agent SDK starts session
+2. Loads question_bank_connector as MCP resource
+3. Calls refine_agent(threshold=0.4)
+4. Agent uses MCP tools to analyze and improve questions
+5. Results persisted to output/questions.json
+6. Can be re-run iteratively to further improve confidence
+
+### Next: Lab 7
+
+Headless execution and plugin architecture for fully autonomous batch refinement.
