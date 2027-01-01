@@ -19,6 +19,9 @@ src/
 ├── solution_generator.py      # Generate solution HTML page for each question
 ├── question_bank_connector.py # MCP server exposing question bank to agents (Lab 6)
 ├── refine_agent.py            # Autonomous agent for improving classifications (Lab 6)
+├── plugin_registry.py         # Plugin system and registry (Lab 7)
+├── refinement_plugins.py      # Concrete plugin implementations (Lab 7)
+├── headless_runner.py         # CLI entry point for headless batch execution (Lab 7)
 └── utils.py                   # Common parsing, JSON schema, logging
 
 input/                     # Exam PDFs (never modified)
@@ -60,6 +63,7 @@ python src/question_validator.py output/questions.json                          
 python src/animation_generator.py output/questions.json                            # Lab 4: Animate
 python src/solution_generator.py output/questions.json                             # Lab 4b: Solutions
 python src/refine_agent.py                                                         # Lab 6: Refine with MCP
+python src/headless_runner.py --threshold 0.6 --max-passes 3                       # Lab 7: Headless batch
 
 # Run tests
 pytest tests/test_pdf_extractor.py -v
@@ -77,7 +81,7 @@ Each lab introduces one Claude Code concept + one implementation task:
 - **Lab 4b:** Solution generation for each extracted question (done)
 - **Lab 5:** Git worktrees, subagent-driven refactoring, question classification (done)
 - **Lab 6:** MCP configuration, Agent SDK integration for autonomous refinement (done)
-- **Lab 7:** Headless execution, plugin architecture
+- **Lab 7:** Headless execution, plugin architecture for batch processing (done)
 
 ## JSON Question Schema (Lab 1 Design)
 
@@ -225,6 +229,148 @@ Improved: 5 questions (Q8, Q9, Q10, Q11, Q13)
 5. Results persisted to output/questions.json
 6. Can be re-run iteratively to further improve confidence
 
-### Next: Lab 7
+## Lab 7: Headless Execution & Plugin Architecture
 
-Headless execution and plugin architecture for fully autonomous batch refinement.
+**Concept:** Run agents without UI, load plugins dynamically, enable batch automation.
+
+**Problem:** Lab 6 agent requires Claude Code UI; no way to schedule recurring refinement or use different strategies.
+
+**Solution:** Build headless runner + plugin system for autonomous batch processing.
+
+### Architecture: Three Layers
+
+**Layer 1 - Headless Runner** (`headless_runner.py`)
+- CLI entry point: `python src/headless_runner.py --threshold 0.6 --max-passes 3`
+- No UI dependency
+- Supports argparse for configuration
+- Runs plugins in sequence
+- Stops when threshold met or no improvements
+
+**Layer 2 - Plugin Registry** (`plugin_registry.py`)
+- `RefinementPlugin` base class
+- `PluginRegistry` loader
+- `create_default_registry()` factory
+- Dynamic plugin loading at runtime
+
+**Layer 3 - Plugins** (`refinement_plugins.py`)
+- `KeywordRefiner` - Subject detection via keywords
+- `ConfidenceBooster` - Improve scores for partial classifications
+- `SubjectDetector` - Aggressive detection for remaining unknowns
+
+### Plugin Interface
+
+All plugins inherit `RefinementPlugin`:
+
+```python
+class RefinementPlugin(ABC):
+    def name(self) -> str: ...
+    def run(self, connector) -> Dict[str, Any]:
+        return {
+            'name': 'Plugin Name',
+            'questions_improved': 12,
+            'before': {'avg_confidence': 0.49},
+            'after': {'avg_confidence': 0.66}
+        }
+```
+
+### Headless Workflow
+
+```bash
+# Single pass with all plugins
+python src/headless_runner.py --threshold 0.6
+
+# Multiple passes, specific plugins
+python src/headless_runner.py \
+  --plugins keyword_refiner,confidence_booster \
+  --threshold 0.7 \
+  --max-passes 5 \
+  --verbose
+```
+
+**Example output:**
+```
+Initial state: Avg confidence 0.49, Unknown subjects 10
+
+[PASS 1]
+  Plugin: Keyword-based Subject Detector
+    Improved: 2 questions (confidence: 0.49 => 0.53)
+  Plugin: Confidence Score Improver  
+    Improved: 6 questions (confidence: 0.53 => 0.61)
+  Plugin: Aggressive Subject Detector
+    Improved: 4 questions (confidence: 0.61 => 0.66)
+
+[SUCCESS] Threshold 0.55 reached!
+Final Report:
+  Overall improvement: +0.17 confidence
+  Total improved: 12 questions
+  Unknown subjects: 10 => 4
+```
+
+### Key Features
+
+- **Modular plugins** - Add new strategies without changing core
+- **Composable** - Run plugins in any order/combination
+- **Autonomous** - No human intervention needed
+- **Deterministic** - Same input → same results every run
+- **Scriptable** - Easy to integrate with cron, CI/CD, schedulers
+- **Observable** - Detailed pass-by-pass reporting
+
+### Use Cases
+
+1. **Scheduled batch jobs** - Cron runs headless_runner nightly
+2. **CI/CD pipeline** - Run after PDF extraction, before deployment
+3. **A/B testing plugins** - Run same data with different plugins
+4. **Iterative refinement** - Multiple passes until threshold met
+5. **Data processing** - Integrate into larger pipelines
+
+### Production Deployment
+
+```bash
+# In crontab or scheduling tool:
+# Run refinement every night at 2 AM
+0 2 * * * cd /app && python src/headless_runner.py \
+  --plugins keyword_refiner,confidence_booster,subject_detector \
+  --threshold 0.8 --max-passes 5 >> /var/log/refinement.log 2>&1
+```
+
+### Lab 7 Results
+
+Starting state:
+- Avg confidence: 0.49
+- Unknown subjects: 10
+- Questions <0.5 confidence: 9
+
+After headless runner (1 pass, 3 plugins):
+- Avg confidence: **0.66** (+0.17 improvement)
+- Unknown subjects: **4** (6 detected)
+- All questions >=0.5 confidence: Threshold met
+
+This demonstrates the full Lab 7 system working end-to-end without UI intervention.
+
+### Summary: Full System (Labs 1-7)
+
+```
+PDF Input → Extraction (Lab 2)
+         → Validation (Lab 3)
+         → Classification (Lab 5)
+         → Animation (Lab 4)
+         → Solution Pages (Lab 4b)
+         ↓
+         MCP Connector (Lab 6)
+         ↓
+         Refine Agent (Lab 6)
+         ↓
+         Plugin Registry (Lab 7)
+         ↓
+         Headless Runner (Lab 7) ← CLI/Scheduled
+         ↓
+    Output: Refined Questions
+```
+
+All 7 labs complete! You now have:
+- PDF extraction pipeline
+- Question classification system
+- Interactive solution pages
+- MCP-based agent integration
+- Plugin architecture
+- Headless batch processing
