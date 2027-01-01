@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "total_animations": 2,
+  "total_animations": 20,
   "animations": [
     {
       "question_id": 1,
@@ -8,7 +8,7 @@
       "steps": [
         {
           "action": "show_question",
-          "content": "There are eighty-six thousand four hundred seconds in a day. How else could this number be",
+          "content": "There are eighty\u00adsix thousand four hundred seconds in a day. How else could this number be written? (A) 80,064 (B) 80,640 (C) 86,400 (D) 86,404",
           "duration_ms": 1000
         },
         {
@@ -48,7 +48,207 @@
       "steps": [
         {
           "action": "show_question",
-          "content": "How many vertices does this pyramid have?",
+          "content": "Leena and her mother made a quilt. They used 56 squares and made 8 rows. How many squares are in each row? (A) 6 (B) 7 (C) 8 (D) 9",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "6"
+            },
+            {
+              "label": "B",
+              "text": "7"
+            },
+            {
+              "label": "C",
+              "text": "8"
+            },
+            {
+              "label": "D",
+              "text": "9"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 3,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "25 can be written as (A) 1 ten 15 ones (B) 2 tens 5 ones (C) 5 tens 2 ones (D) 3 tens 2 ones",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "1 ten 15 ones"
+            },
+            {
+              "label": "B",
+              "text": "2 tens 5 ones"
+            },
+            {
+              "label": "C",
+              "text": "5 tens 2 ones"
+            },
+            {
+              "label": "D",
+              "text": "3 tens 2 ones"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 4,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Jyoti walked 3 km each day. How many kilometre had she walked after 14 days? (A) 42 (B) 32 (C) 14 (D) 11",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "42"
+            },
+            {
+              "label": "B",
+              "text": "32"
+            },
+            {
+              "label": "C",
+              "text": "14"
+            },
+            {
+              "label": "D",
+              "text": "11"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 5,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Ram, Rahul, and Rohit shared a bag of marbles. The bag contained 272 marbles. How many marbles were left over after the friends shared them equally? (A) 90 (B) 91 (C) 6 (D) 2",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "90"
+            },
+            {
+              "label": "B",
+              "text": "91"
+            },
+            {
+              "label": "C",
+              "text": "6"
+            },
+            {
+              "label": "D",
+              "text": "2"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 6,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "What number goes on the line in the pattern? 1, 2, 4, 8, 16, _____, 64 (A) 20 (B) 26 (C) 32 (D) 34",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "20"
+            },
+            {
+              "label": "B",
+              "text": "26"
+            },
+            {
+              "label": "C",
+              "text": "32"
+            },
+            {
+              "label": "D",
+              "text": "34"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 7,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "How many vertices does this pyramid have? (A) 4 (B) 5 (C) 6 (D) 8",
           "duration_ms": 1000
         },
         {
@@ -81,6 +281,526 @@
       ],
       "has_diagram": true,
       "diagram_hint": "pyramid"
+    },
+    {
+      "question_id": 8,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "What number are you at? (A) 33 (B) 44 (C) 55 (D) 45",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "33"
+            },
+            {
+              "label": "B",
+              "text": "44"
+            },
+            {
+              "label": "C",
+              "text": "55"
+            },
+            {
+              "label": "D",
+              "text": "45"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 9,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "If \u00d7 4 = \u2013 = 330, then What is + ? (A) 110 (B) 440 (C) 550 (D) 990 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "110"
+            },
+            {
+              "label": "B",
+              "text": "440"
+            },
+            {
+              "label": "C",
+              "text": "550"
+            },
+            {
+              "label": "D",
+              "text": "990 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 10,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Justin solved the problem below. Which expression could be used to check his answer? 454 31364 : Remainder = 2 (A) (454 \u00d7 3) + 2 (B) (454 \u00d7 2) + 3 (C) (454 + 3) \u00d7 2 (D) (454 + 2) \u00d7 3 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "(454 \u00d7 3) + 2"
+            },
+            {
+              "label": "B",
+              "text": "(454 \u00d7 2) + 3"
+            },
+            {
+              "label": "C",
+              "text": "(454 + 3) \u00d7 2"
+            },
+            {
+              "label": "D",
+              "text": "(454 + 2) \u00d7 3 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 11,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Which set of numbers is in order from greatest to least? (A) 147, 163, 234, 275 (B) 275, 234, 163, 147 (C) 275, 163, 234, 147 (D) 163, 275, 234, 147",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "147, 163, 234, 275"
+            },
+            {
+              "label": "B",
+              "text": "275, 234, 163, 147"
+            },
+            {
+              "label": "C",
+              "text": "275, 163, 234, 147"
+            },
+            {
+              "label": "D",
+              "text": "163, 275, 234, 147"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 12,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Aunt Ruby\u2019s clock is shown here. If her niece is going to pick her up in 30 minutes, what time will be shown on the clock? 12:40 (A) 12 : 10 (B) 12 : 70 (C) 1 : 10 (D) 1 : 60 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "12 : 10"
+            },
+            {
+              "label": "B",
+              "text": "12 : 70"
+            },
+            {
+              "label": "C",
+              "text": "1 : 10"
+            },
+            {
+              "label": "D",
+              "text": "1 : 60 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 13,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "What is the best unit to use for measuring the amount of soda in a drink can? (A) Millilitre (B) Gallon (C) Tablespoon (D) Cup 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "Millilitre"
+            },
+            {
+              "label": "B",
+              "text": "Gallon"
+            },
+            {
+              "label": "C",
+              "text": "Tablespoon"
+            },
+            {
+              "label": "D",
+              "text": "Cup 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 14,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "What is the rule for this number pattern? 1, 1, 2, 6, 24, 120, . . . (A) Add 0, then add 1, then add 2, and so on (B) Multiply by 1, then multiply by 2, then multiply by 3, and so on (C) Multiply by 1, then add 1 (D) Multiply by two, then subtract 1 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "Add 0, then add 1, then add 2, and so on"
+            },
+            {
+              "label": "B",
+              "text": "Multiply by 1, then multiply by 2, then multiply by 3, and so on"
+            },
+            {
+              "label": "C",
+              "text": "Multiply by 1, then add 1"
+            },
+            {
+              "label": "D",
+              "text": "Multiply by two, then subtract 1 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 15,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Danny and Julie have new sticker books. Danny will put 4 stickers in his book every day and Julie will put 6 stickers in her book every day. Day Danny Julie 1 2 3 4 8 12 6 12 18 How many stickers will Danny have when Julie has 30 in her book? (A) 20 (B) 24 (C) 28 (D) 30 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "20"
+            },
+            {
+              "label": "B",
+              "text": "24"
+            },
+            {
+              "label": "C",
+              "text": "28"
+            },
+            {
+              "label": "D",
+              "text": "30 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 16,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "When a number is put into the machine below, a different number comes out. If 2 goes in, 6 comes out. If 4 goes in, 12 comes out. If 5 goes in, 15 comes out. Number Machine Input 8 ? Output If 8 goes in, what number should come out? (A) 32 (B) 24 (C) 16 (D) 12 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "32"
+            },
+            {
+              "label": "B",
+              "text": "24"
+            },
+            {
+              "label": "C",
+              "text": "16"
+            },
+            {
+              "label": "D",
+              "text": "12 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 17,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "On Monday Sarah sold 54 cups of lemonade. On Tuesday she sold 71 cups of lemonade. How many more cups did she sell on Tuesday compared to Monday? (A) 15 (B) 16 (C) 17 (D) 18 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "15"
+            },
+            {
+              "label": "B",
+              "text": "16"
+            },
+            {
+              "label": "C",
+              "text": "17"
+            },
+            {
+              "label": "D",
+              "text": "18 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 18,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "Alexa needs 74 beads to make a necklace. She has 39 beads. How many more beads does she need? (A) 35 (B) 36 (C) 45 (D) 39 1",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "35"
+            },
+            {
+              "label": "B",
+              "text": "36"
+            },
+            {
+              "label": "C",
+              "text": "45"
+            },
+            {
+              "label": "D",
+              "text": "39 1"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 19,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "There are 3 rows of strawberry plants. Each row has 6 plants. How many strawberry plants in all? (A) 9 (B) 18 (C) 22 (D) 24 2",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "9"
+            },
+            {
+              "label": "B",
+              "text": "18"
+            },
+            {
+              "label": "C",
+              "text": "22"
+            },
+            {
+              "label": "D",
+              "text": "24 2"
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
+    },
+    {
+      "question_id": 20,
+      "type": "multiple_choice_reveal",
+      "steps": [
+        {
+          "action": "show_question",
+          "content": "The chart shows the number of eggs produced on a farm in the first five months of the year. M o n t h N u m b e r o f E g g s January 596 February 422 March 587 April 490 May 516 Which of the following statements is true ? (A) The number of eggs produced in March was less than in May. (B) The number of eggs produced in April was less than in February. (C) The number of eggs produced in January was less than in March. (D) The number of eggs produced in May was less than in March.",
+          "duration_ms": 1000
+        },
+        {
+          "action": "reveal_options",
+          "options": [
+            {
+              "label": "A",
+              "text": "The number of eggs produced in March was less than in May."
+            },
+            {
+              "label": "B",
+              "text": "The number of eggs produced in April was less than in February."
+            },
+            {
+              "label": "C",
+              "text": "The number of eggs produced in January was less than in March."
+            },
+            {
+              "label": "D",
+              "text": "The number of eggs produced in May was less than in March."
+            }
+          ],
+          "duration_ms": 500
+        },
+        {
+          "action": "pause",
+          "duration_ms": 2000,
+          "text": "Choose your answer"
+        }
+      ],
+      "has_diagram": false,
+      "diagram_hint": null
     }
   ]
 }

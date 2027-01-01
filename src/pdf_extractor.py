@@ -38,8 +38,11 @@ def extract_questions(pdf_path: str) -> list:
             if not text:
                 continue
 
-            # Split by question number pattern: "1. ", "2. ", etc.
-            question_blocks = re.split(r'\n(\d+)\.\s+', text)
+            # Clean up text: remove extra spaces and normalize
+            text = re.sub(r'\s+', ' ', text)
+
+            # Split by question number pattern (handles spaces): "1 . ", "1. ", etc.
+            question_blocks = re.split(r'(\d+)\s*\.\s+', text)
 
             # Process blocks (skip header, process pairs of [number, content])
             for i in range(1, len(question_blocks), 2):
@@ -99,8 +102,8 @@ def main():
                 'questions': questions,
             }, f, indent=2)
 
-        print(f"✓ Extracted {len(questions)} questions")
-        print(f"✓ Saved to: {output_path}")
+        print(f"[OK] Extracted {len(questions)} questions")
+        print(f"[OK] Saved to: {output_path}")
 
         # Print first question as preview
         if questions:
@@ -112,7 +115,7 @@ def main():
                 print(f"  Includes: diagram")
 
     except Exception as e:
-        print(f"✗ Error: {e}", file=sys.stderr)
+        print(f"[ERROR] {e}", file=sys.stderr)
         sys.exit(1)
 
 
