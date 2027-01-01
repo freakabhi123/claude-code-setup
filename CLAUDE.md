@@ -15,6 +15,7 @@ src/
 ├── pdf_extractor.py      # PDF → structured data (questions, answers, diagrams)
 ├── question_validator.py # QA against source PDFs, flag uncertain results
 ├── animation_generator.py # Structured questions → SVG animation instructions
+├── solution_generator.py # Generate solution HTML page for each question
 └── utils.py              # Common parsing, JSON schema, logging
 
 input/                     # Exam PDFs (never modified)
@@ -44,21 +45,21 @@ tests/
 ## Common Commands
 
 ```bash
-# Run PDF extraction (Lab 2+)
+# COMPLETE WORKFLOW (all labs in sequence)
 python src/pdf_extractor.py input/sample_input_grade4_math_with_diagram.pdf
-
-# Validate extracted questions against source (Lab 3+)
-python src/question_validator.py output/questions.json
-
-# Generate animation instructions (Lab 4+)
+python src/question_validator.py output/questions.json --source input/sample_input_grade4_math_with_diagram.pdf
 python src/animation_generator.py output/questions.json
+python src/solution_generator.py output/questions.json
+
+# Individual Lab Commands
+python src/pdf_extractor.py input/sample_input_grade4_math_with_diagram.pdf      # Lab 2: Extract
+python src/question_validator.py output/questions.json                             # Lab 3: Validate
+python src/animation_generator.py output/questions.json                            # Lab 4: Animate
+python src/solution_generator.py output/questions.json                             # Lab 4b: Solutions
 
 # Run tests
 pytest tests/test_pdf_extractor.py -v
 pytest tests/ -v  # all tests
-
-# Single test run
-pytest tests/test_pdf_extractor.py::test_extract_question_text -v
 ```
 
 ## Lab Structure
@@ -66,9 +67,10 @@ pytest tests/test_pdf_extractor.py::test_extract_question_text -v
 Each lab introduces one Claude Code concept + one implementation task:
 
 - **Lab 1:** Plan mode, repository architecture, integration points (done)
-- **Lab 2:** CLI, CLAUDE.md, basic PDF parsing → question extraction
-- **Lab 3:** Permissions, hooks, validation workflow
-- **Lab 4:** Skills, parallel execution, animation generation
+- **Lab 2:** CLI, CLAUDE.md, basic PDF parsing → question extraction (done)
+- **Lab 3:** Permissions, hooks, validation workflow (done)
+- **Lab 4:** Skills, parallel execution, animation generation (done)
+- **Lab 4b:** Solution generation for each extracted question (done)
 - **Lab 5:** Git worktrees, subagent-driven refactoring
 - **Lab 6:** MCP configuration, Agent SDK integration
 - **Lab 7:** Headless execution, plugin architecture
