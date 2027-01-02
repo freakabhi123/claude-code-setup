@@ -1,0 +1,757 @@
+{
+ "whatnumberareyouata33b44c55d45": {
+  "question": "What number are you at? (A) 33 (B) 44 (C) 55 (D) 45",
+  "answer": null,
+  "key_idea": "Read a number from a number line.",
+  "steps": [],
+  "why_not": {},
+  "status": "needs_review",
+  "review_note": "This question depends on a number line diagram that was not captured from the PDF, so the answer cannot be worked out from the text."
+ },
+ "if4330thenwhatisa110b440c550d9901": {
+  "question": "If × 4 = – = 330, then What is + ? (A) 110 (B) 440 (C) 550 (D) 990 1",
+  "answer": null,
+  "key_idea": "Use the given facts to find the value of the shapes.",
+  "steps": [],
+  "why_not": {},
+  "status": "needs_review",
+  "review_note": "The shape symbols in this question were garbled during PDF extraction, so the equation cannot be read reliably."
+ },
+ "justinsolvedtheproblembelowwhichexpressioncouldbeusedtocheckhisanswer45431364remainder2a45432b45423c45432d454231": {
+  "question": "Justin solved the problem below. Which expression could be used to check his answer? 454 31364 : Remainder = 2 (A) (454 × 3) + 2 (B) (454 × 2) + 3 (C) (454 + 3) × 2 (D) (454 + 2) × 3 1",
+  "answer": "A",
+  "key_idea": "Check a division with multiplication: quotient x divisor + remainder = dividend.",
+  "steps": [
+   "The division shown is 1364 / 3 = 454 remainder 2.",
+   "To check a division, multiply the quotient by the divisor, then add the remainder.",
+   "(454 x 3) + 2 = 1362 + 2 = 1364, which is the number we started with."
+  ],
+  "why_not": {
+   "B": "It multiplies by the remainder (2) and adds the divisor (3). The roles are swapped.",
+   "C": "Adding first and then multiplying does not rebuild the dividend.",
+   "D": "(454 + 2) x 3 = 1368, not 1364."
+  },
+  "status": "verified",
+  "why_right": "(454 x 3) + 2 = 1364."
+ },
+ "whichsetofnumbersisinorderfromgreatesttoleasta147163234275b275234163147c275163234147d163275234147": {
+  "question": "Which set of numbers is in order from greatest to least? (A) 147, 163, 234, 275 (B) 275, 234, 163, 147 (C) 275, 163, 234, 147 (D) 163, 275, 234, 147",
+  "answer": "B",
+  "key_idea": "Order numbers by comparing place values, greatest first.",
+  "steps": [
+   "Compare the hundreds digits: 275 and 234 have 2 hundreds, while 163 and 147 have only 1 hundred. So 275 and 234 are bigger than 163 and 147.",
+   "Between 275 and 234, compare the tens: 7 tens > 3 tens, so 275 > 234.",
+   "Between 163 and 147, compare the tens: 6 tens > 4 tens, so 163 > 147.",
+   "Greatest to least: 275, 234, 163, 147."
+  ],
+  "why_not": {
+   "A": "147, 163, 234, 275 goes from least to greatest, which is the opposite order.",
+   "C": "163 is placed before 234, but 163 is smaller than 234.",
+   "D": "163 is placed first, but it is smaller than 275 and 234."
+  },
+  "status": "verified",
+  "why_right": "275 > 234 > 163 > 147."
+ },
+ "auntrubysclockisshownhereifhernieceisgoingtopickherupin30minuteswhattimewillbeshownontheclock1240a1210b1270c110d1601": {
+  "question": "Aunt Ruby’s clock is shown here. If her niece is going to pick her up in 30 minutes, what time will be shown on the clock? 12:40 (A) 12 : 10 (B) 12 : 70 (C) 1 : 10 (D) 1 : 60 1",
+  "answer": "C",
+  "key_idea": "Add elapsed time to a clock time.",
+  "steps": [
+   "The clock shows 12:40. We need the time 30 minutes later.",
+   "40 minutes + 30 minutes = 70 minutes.",
+   "60 minutes make 1 hour, so 70 minutes = 1 hour 10 minutes.",
+   "So 12:40 becomes 1:10."
+  ],
+  "why_not": {
+   "A": "12:10 is 30 minutes before 12:40, not after.",
+   "B": "There are only 60 minutes in an hour, so 12:70 is not a real time.",
+   "D": "1:60 is not a real time. 60 minutes would roll over to the next hour."
+  },
+  "status": "verified",
+  "why_right": "12:40 + 30 minutes = 1:10."
+ },
+ "whatisthebestunittouseformeasuringtheamountofsodainadrinkcanamillilitrebgallonctablespoondcup1": {
+  "question": "What is the best unit to use for measuring the amount of soda in a drink can? (A) Millilitre (B) Gallon (C) Tablespoon (D) Cup 1",
+  "answer": "A",
+  "key_idea": "Choose a sensible unit for the size of the thing being measured.",
+  "steps": [
+   "A drink can holds a small amount of liquid: a bit more than a third of a litre.",
+   "Millilitres are the right size unit for small amounts, and a can holds about 330 mL.",
+   "A gallon (about 3.8 litres) is far too large, and a tablespoon (about 15 mL) is far too small."
+  ],
+  "why_not": {
+   "B": "A gallon is about 3.8 litres, many times bigger than a can.",
+   "C": "A tablespoon is about 15 mL, so you would need about 22 of them to fill a can.",
+   "D": "A cup is not a metric unit. The metric choice for a can is millilitres."
+  },
+  "status": "verified",
+  "why_right": "A can holds about 330 mL."
+ },
+ "whatistheruleforthisnumberpattern112624120aadd0thenadd1thenadd2andsoonbmultiplyby1thenmultiplyby2thenmultiplyby3andsooncmultiplyby1thenadd1dmultiplybytwothensubtract11": {
+  "question": "What is the rule for this number pattern? 1, 1, 2, 6, 24, 120, . . . (A) Add 0, then add 1, then add 2, and so on (B) Multiply by 1, then multiply by 2, then multiply by 3, and so on (C) Multiply by 1, then add 1 (D) Multiply by two, then subtract 1 1",
+  "answer": "B",
+  "key_idea": "Find the rule of a number pattern.",
+  "steps": [
+   "Test multiplying by 1, then 2, then 3, and so on, starting from 1.",
+   "1 x 1 = 1, then 1 x 2 = 2, then 2 x 3 = 6, then 6 x 4 = 24, then 24 x 5 = 120.",
+   "Every number in the list is produced, so this is the rule."
+  ],
+  "why_not": {
+   "A": "Adding 0, 1, 2 gives 1, 1, 2, 4. That is not the 6 in the list.",
+   "C": "Multiply by 1 then add 1 does not produce 6 after 2.",
+   "D": "Multiply by two then subtract 1 gives 1, 1, 1, ... and never reaches 2."
+  },
+  "status": "verified",
+  "why_right": "1x1, 1x2, 2x3, 6x4, 24x5 gives 1, 2, 6, 24, 120."
+ },
+ "dannyandjuliehavenewstickerbooksdannywillput4stickersinhisbookeverydayandjuliewillput6stickersinherbookeverydaydaydannyjulie123481261218howmanystickerswilldannyhavewhenjuliehas30inherbooka20b24c28d301": {
+  "question": "Danny and Julie have new sticker books. Danny will put 4 stickers in his book every day and Julie will put 6 stickers in her book every day. Day Danny Julie 1 2 3 4 8 12 6 12 18 How many stickers will Danny have when Julie has 30 in her book? (A) 20 (B) 24 (C) 28 (D) 30 1",
+  "answer": "A",
+  "key_idea": "Use a table: find the matching day, then read the other column.",
+  "steps": [
+   "Julie adds 6 stickers a day. To reach 30: 6, 12, 18, 24, 30, so that is Day 5.",
+   "Danny adds 4 stickers a day. On Day 5 he has 4 x 5 = 20.",
+   "Check with the table: Danny 4, 8, 12, 16, 20 on Days 1 to 5."
+  ],
+  "why_not": {
+   "B": "24 is what Danny has on Day 6, one day too late.",
+   "C": "28 is what Danny has on Day 7.",
+   "D": "30 is Julie's number, not Danny's."
+  },
+  "status": "verified",
+  "why_right": "Julie reaches 30 on Day 5, and Danny has 4 x 5 = 20 then."
+ },
+ "whenanumberisputintothemachinebelowadifferentnumbercomesoutif2goesin6comesoutif4goesin12comesoutif5goesin15comesoutnumbermachineinput8outputif8goesinwhatnumbershouldcomeouta32b24c16d121": {
+  "question": "When a number is put into the machine below, a different number comes out. If 2 goes in, 6 comes out. If 4 goes in, 12 comes out. If 5 goes in, 15 comes out. Number Machine Input 8 ? Output If 8 goes in, what number should come out? (A) 32 (B) 24 (C) 16 (D) 12 1",
+  "answer": "B",
+  "key_idea": "Find the rule of a function machine, then use it.",
+  "steps": [
+   "Compare each input and output: 2 -> 6, 4 -> 12, 5 -> 15.",
+   "6 is 3 times 2, 12 is 3 times 4, and 15 is 3 times 5, so the rule is multiply by 3.",
+   "For input 8: 8 x 3 = 24."
+  ],
+  "why_not": {
+   "A": "32 = 8 x 4. The rule is multiply by 3, not 4.",
+   "C": "16 = 8 x 2. The rule is multiply by 3, not 2.",
+   "D": "12 = 8 + 4. The rule is not adding."
+  },
+  "status": "verified",
+  "why_right": "The machine multiplies by 3, and 8 x 3 = 24."
+ },
+ "onmondaysarahsold54cupsoflemonadeontuesdayshesold71cupsoflemonadehowmanymorecupsdidshesellontuesdaycomparedtomondaya15b16c17d181": {
+  "question": "On Monday Sarah sold 54 cups of lemonade. On Tuesday she sold 71 cups of lemonade. How many more cups did she sell on Tuesday compared to Monday? (A) 15 (B) 16 (C) 17 (D) 18 1",
+  "answer": "C",
+  "key_idea": "\"How many more\" means find the difference by subtracting.",
+  "steps": [
+   "We compare Tuesday (71) with Monday (54), so subtract: 71 - 54.",
+   "Count up from 54 to 71: 54 + 6 = 60, and 60 + 11 = 71. That is 6 + 11 = 17.",
+   "Check: 54 + 17 = 71."
+  ],
+  "why_not": {
+   "A": "54 + 15 = 69, not 71.",
+   "B": "54 + 16 = 70, not 71.",
+   "D": "54 + 18 = 72, not 71."
+  },
+  "status": "verified",
+  "why_right": "71 - 54 = 17."
+ },
+ "alexaneeds74beadstomakeanecklaceshehas39beadshowmanymorebeadsdoessheneeda35b36c45d391": {
+  "question": "Alexa needs 74 beads to make a necklace. She has 39 beads. How many more beads does she need? (A) 35 (B) 36 (C) 45 (D) 39 1",
+  "answer": "A",
+  "key_idea": "\"How many more are needed\" means find the difference by subtracting.",
+  "steps": [
+   "She needs 74 and has 39, so subtract: 74 - 39.",
+   "Count up from 39 to 74: 39 + 1 = 40, and 40 + 34 = 74. That is 1 + 34 = 35.",
+   "Check: 39 + 35 = 74."
+  ],
+  "why_not": {
+   "B": "39 + 36 = 75, not 74.",
+   "C": "45 comes from taking the smaller digit from the bigger in each place (9 - 4 = 5). You must regroup a ten in the ones place first.",
+   "D": "39 is how many beads she already has."
+  },
+  "status": "verified",
+  "why_right": "74 - 39 = 35."
+ },
+ "thereare3rowsofstrawberryplantseachrowhas6plantshowmanystrawberryplantsinalla9b18c22d242": {
+  "question": "There are 3 rows of strawberry plants. Each row has 6 plants. How many strawberry plants in all? (A) 9 (B) 18 (C) 22 (D) 24 2",
+  "answer": "B",
+  "key_idea": "Equal rows: number of rows x plants in each row.",
+  "steps": [
+   "3 rows with 6 plants in each row.",
+   "Multiply: 3 x 6 = 18. Or add repeatedly: 6 + 6 + 6 = 18."
+  ],
+  "why_not": {
+   "A": "9 = 3 + 6. The numbers were added instead of multiplied.",
+   "C": "22 does not match 3 groups of 6.",
+   "D": "24 = 4 x 6, which is 4 rows, not 3."
+  },
+  "status": "verified",
+  "why_right": "3 x 6 = 18."
+ },
+ "thechartshowsthenumberofeggsproducedonafarminthefirstfivemonthsoftheyearmonthnumberofeggsjanuary596february422march587april490may516whichofthefollowingstatementsistrueathenumberofeggsproducedinmarchwaslessthaninmaybthenumberofeggsproducedinaprilwaslessthaninfebruarycthenumberofeggsproducedinjanuarywaslessthaninmarchdthenumberofeggsproducedinmaywaslessthaninmarch": {
+  "question": "The chart shows the number of eggs produced on a farm in the first five months of the year. M o n t h N u m b e r o f E g g s January 596 February 422 March 587 April 490 May 516 Which of the following statements is true ? (A) The number of eggs produced in March was less than in May. (B) The number of eggs produced in April was less than in February. (C) The number of eggs produced in January was less than in March. (D) The number of eggs produced in May was less than in March.",
+  "answer": "D",
+  "key_idea": "Read a chart and test each statement against the numbers.",
+  "steps": [
+   "Read the chart: January 596, February 422, March 587, April 490, May 516.",
+   "A: March (587) is less than May (516)? No, 587 is more. False.",
+   "B: April (490) is less than February (422)? No, 490 is more. False.",
+   "C: January (596) is less than March (587)? No, 596 is more. False.",
+   "D: May (516) is less than March (587)? Yes. True."
+  ],
+  "why_not": {
+   "A": "587 is more than 516, so March is not less than May.",
+   "B": "490 is more than 422, so April is not less than February.",
+   "C": "596 is more than 587, so January is not less than March."
+  },
+  "status": "verified",
+  "why_right": "516 is less than 587."
+ },
+ "thereareeightysixthousandfourhundredsecondsinadayhowelsecouldthisnumberbewrittena80064b80640c86400d86404": {
+  "question": "There are eighty-six thousand four hundred seconds in a day. How else could this number be written? (A) 80,064 (B) 80,640 (C) 86,400 (D) 86,404",
+  "answer": "C",
+  "status": "verified",
+  "key_idea": "Write a number from its words. Use place value.",
+  "vocab": [
+   {
+    "term": "Place value",
+    "def": "Place value is what a digit is worth in its spot."
+   },
+   {
+    "term": "Thousand",
+    "def": "One thousand is 1,000."
+   }
+  ],
+  "clues": [
+   {
+    "text": "How else could this number be written?",
+    "step": 1
+   },
+   {
+    "text": "eighty-six thousand",
+    "step": 2
+   },
+   {
+    "text": "four hundred",
+    "step": 2
+   }
+  ],
+  "model": {
+   "type": "sum",
+   "parts": [
+    "86 thousand",
+    "4 hundred"
+   ],
+   "result": "86,400"
+  },
+  "model_reason": "Each part has its own value. Then we add them.",
+  "trail": [
+   {
+    "label": "Part 1",
+    "eq": "86 thousand = 86,000"
+   },
+   {
+    "label": "Part 2",
+    "eq": "4 hundred = 400"
+   },
+   {
+    "label": "Add",
+    "eq": "86,000 + 400 =",
+    "result": "86,400"
+   }
+  ],
+  "steps": [
+   "Split the words: eighty-six thousand, and four hundred.",
+   "Eighty-six thousand is 86,000.",
+   "Four hundred is 400.",
+   "Add them: 86,000 + 400 = 86,400.",
+   "No tens or ones were said. They stay 0."
+  ],
+  "why_right": "86,000 plus 400 makes 86,400.",
+  "why_not": {
+   "A": "80,064 says eighty thousand sixty-four. The digits sit in the wrong places.",
+   "B": "80,640 has 80 thousands, not 86.",
+   "D": "86,404 adds 4 ones. The words never said that."
+  },
+  "check": {
+   "question": "Which number is sixty-two thousand, three hundred?",
+   "options": {
+    "A": "62,003",
+    "B": "62,300",
+    "C": "60,230",
+    "D": "62,030"
+   },
+   "answer": "B",
+   "why": "62 thousand plus 300 makes 62,300."
+  }
+ },
+ "leenaandhermothermadeaquilttheyused56squaresandmade8rowshowmanysquaresareineachrowa6b7c8d9": {
+  "question": "Leena and her mother made a quilt. They used 56 squares and made 8 rows. How many squares are in each row? (A) 6 (B) 7 (C) 8 (D) 9",
+  "answer": "B",
+  "status": "verified",
+  "key_idea": "Equal groups: divide the total by the number of rows.",
+  "vocab": [
+   {
+    "term": "Equal rows",
+    "def": "Equal rows each hold the same amount."
+   },
+   {
+    "term": "Divide",
+    "def": "To divide is to share a total into equal groups."
+   }
+  ],
+  "clues": [
+   {
+    "text": "How many squares are in each row?",
+    "step": 1
+   },
+   {
+    "text": "56 squares",
+    "step": 2
+   },
+   {
+    "text": "8 rows",
+    "step": 2
+   }
+  ],
+  "model": {
+   "type": "bar",
+   "segments": 8,
+   "seg_label": "?",
+   "total_label": "56 squares",
+   "result": "7",
+   "caption": "8 equal rows share 56 squares."
+  },
+  "model_reason": "The total is shared into equal parts.",
+  "trail": [
+   {
+    "label": "Total",
+    "eq": "56 squares"
+   },
+   {
+    "label": "Rows",
+    "eq": "8 equal rows"
+   },
+   {
+    "label": "Divide",
+    "eq": "56 ÷ 8 =",
+    "result": "7"
+   }
+  ],
+  "steps": [
+   "56 squares go into 8 equal rows.",
+   "So divide: 56 ÷ 8.",
+   "Think: 8 times what makes 56?",
+   "8 × 7 = 56, so each row has 7.",
+   "Check: 7 × 8 = 56. It matches."
+  ],
+  "why_right": "8 × 7 = 56, so each row holds 7.",
+  "why_not": {
+   "A": "8 × 6 = 48. That is less than 56.",
+   "C": "8 × 8 = 64. That is more than 56.",
+   "D": "8 × 9 = 72. That is far more than 56."
+  },
+  "check": {
+   "question": "72 stickers fill 9 pages equally. How many stickers are on each page?",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "9",
+    "D": "63"
+   },
+   "answer": "B",
+   "why": "9 × 8 = 72, so each page has 8."
+  }
+ },
+ "25canbewrittenasa1ten15onesb2tens5onesc5tens2onesd3tens2ones": {
+  "question": "25 can be written as (A) 1 ten 15 ones (B) 2 tens 5 ones (C) 5 tens 2 ones (D) 3 tens 2 ones",
+  "answer": "B",
+  "status": "needs_review",
+  "review_note": "A and B both total 25. B is the standard form. Confirm with the answer key.",
+  "key_idea": "Place value: split a number into tens and ones.",
+  "vocab": [
+   {
+    "term": "Tens",
+    "def": "A ten is a group of 10."
+   },
+   {
+    "term": "Ones",
+    "def": "Ones are single units."
+   }
+  ],
+  "clues": [
+   {
+    "text": "25 can be written as",
+    "step": 1
+   },
+   {
+    "text": "25",
+    "step": 2
+   }
+  ],
+  "model": {
+   "type": "blocks",
+   "tens": 2,
+   "ones": 5,
+   "caption": "25 drawn as tens rods and ones dots."
+  },
+  "model_reason": "Rods are tens. Dots are ones.",
+  "trail": [
+   {
+    "label": "Tens",
+    "eq": "2 tens = 20"
+   },
+   {
+    "label": "Ones",
+    "eq": "5 ones = 5"
+   },
+   {
+    "label": "So",
+    "eq": "20 + 5 = 25, so 25 is",
+    "result": "2 tens 5 ones"
+   }
+  ],
+  "steps": [
+   "The 2 in 25 is in the tens place.",
+   "The 5 is in the ones place.",
+   "2 tens is 20. 5 ones is 5.",
+   "So 25 is 2 tens 5 ones.",
+   "Check: 20 + 5 = 25."
+  ],
+  "why_right": "The 2 is tens and the 5 is ones.",
+  "why_not": {
+   "A": "1 ten 15 ones also totals 25. But 15 ones hides another ten.",
+   "C": "5 tens 2 ones is 52. The digits swapped.",
+   "D": "3 tens 2 ones is 32."
+  },
+  "check": {
+   "question": "Which shows 47 as tens and ones?",
+   "options": {
+    "A": "7 tens 4 ones",
+    "B": "4 tens 7 ones",
+    "C": "47 tens",
+    "D": "3 tens 4 ones"
+   },
+   "answer": "B",
+   "why": "The 4 is tens. The 7 is ones."
+  }
+ },
+ "jyotiwalked3kmeachdayhowmanykilometrehadshewalkedafter14daysa42b32c14d11": {
+  "question": "Jyoti walked 3 km each day. How many kilometre had she walked after 14 days? (A) 42 (B) 32 (C) 14 (D) 11",
+  "answer": "A",
+  "status": "verified",
+  "key_idea": "Equal groups: multiply the amount by the number of days.",
+  "vocab": [
+   {
+    "term": "Each",
+    "def": "Each means the same amount every time."
+   },
+   {
+    "term": "Multiply",
+    "def": "To multiply is to add equal groups fast."
+   }
+  ],
+  "clues": [
+   {
+    "text": "How many kilometre had she walked",
+    "step": 1
+   },
+   {
+    "text": "3 km each day",
+    "step": 2
+   },
+   {
+    "text": "14 days",
+    "step": 2
+   }
+  ],
+  "model": {
+   "type": "bar",
+   "segments": 14,
+   "seg_label": "3",
+   "total_label": "? km in all",
+   "result": "42",
+   "caption": "14 days, with 3 km in each."
+  },
+  "model_reason": "Every day adds the same 3 km.",
+  "trail": [
+   {
+    "label": "Split 14",
+    "eq": "3 × 14 = 3 × 10 + 3 × 4"
+   },
+   {
+    "label": "Multiply",
+    "eq": "3 × 10 = 30 and 3 × 4 = 12"
+   },
+   {
+    "label": "Add",
+    "eq": "30 + 12 =",
+    "result": "42"
+   }
+  ],
+  "steps": [
+   "Each day is 3 km, for 14 days.",
+   "So multiply: 3 × 14.",
+   "Split 14 into 10 + 4.",
+   "3 × 10 = 30 and 3 × 4 = 12.",
+   "Add: 30 + 12 = 42 km."
+  ],
+  "why_right": "3 km × 14 days = 42 km.",
+  "why_not": {
+   "B": "32 is 30 + 2. The last part is wrong.",
+   "C": "14 is only the number of days.",
+   "D": "11 is 14 − 3. That subtracts instead of multiplying."
+  },
+  "check": {
+   "question": "Mia reads 6 pages each day. How many pages does she read in 12 days?",
+   "options": {
+    "A": "18",
+    "B": "62",
+    "C": "72",
+    "D": "66"
+   },
+   "answer": "C",
+   "why": "6 × 12 = 60 + 12 = 72."
+  }
+ },
+ "ramrahulandrohitsharedabagofmarblesthebagcontained272marbleshowmanymarbleswereleftoverafterthefriendssharedthemequallya90b91c6d2": {
+  "question": "Ram, Rahul, and Rohit shared a bag of marbles. The bag contained 272 marbles. How many marbles were left over after the friends shared them equally? (A) 90 (B) 91 (C) 6 (D) 2",
+  "answer": "D",
+  "status": "verified",
+  "key_idea": "Division with a remainder: the remainder is what is left.",
+  "vocab": [
+   {
+    "term": "Share equally",
+    "def": "Everyone gets the same amount."
+   },
+   {
+    "term": "Leftover",
+    "def": "The leftover is what remains after sharing."
+   }
+  ],
+  "clues": [
+   {
+    "text": "How many marbles were left over",
+    "step": 1
+   },
+   {
+    "text": "Ram, Rahul, and Rohit",
+    "step": 2
+   },
+   {
+    "text": "272 marbles",
+    "step": 2
+   }
+  ],
+  "model": {
+   "type": "bar",
+   "segments": 3,
+   "seg_label": "90",
+   "total_label": "272 marbles",
+   "leftover_label": "? left",
+   "result": "2",
+   "caption": "3 friends get 90 each. Some are left."
+  },
+  "model_reason": "Hand out equal shares. See what remains.",
+  "trail": [
+   {
+    "label": "Share",
+    "eq": "272 ÷ 3 is about 90 each"
+   },
+   {
+    "label": "Handed out",
+    "eq": "3 × 90 = 270"
+   },
+   {
+    "label": "Left",
+    "eq": "272 − 270 =",
+    "result": "2"
+   }
+  ],
+  "steps": [
+   "Three friends share 272 marbles equally.",
+   "Try 90 each: 3 × 90 = 270.",
+   "Subtract: 272 − 270 = 2.",
+   "2 is less than 3, so no one gets more.",
+   "So 2 marbles are left over."
+  ],
+  "why_right": "272 − 270 leaves 2 marbles.",
+  "why_not": {
+   "A": "90 is what each friend gets. It is not the leftover.",
+   "B": "3 × 91 = 273. That is more than 272.",
+   "C": "A leftover must be less than 3. 6 is too big."
+  },
+  "check": {
+   "question": "101 pencils are shared equally by 4 kids. How many are left over?",
+   "options": {
+    "A": "1",
+    "B": "25",
+    "C": "4",
+    "D": "0"
+   },
+   "answer": "A",
+   "why": "4 × 25 = 100, and 101 − 100 = 1."
+  }
+ },
+ "whatnumbergoesonthelineinthepattern12481664a20b26c32d34": {
+  "question": "What number goes on the line in the pattern? 1, 2, 4, 8, 16, _____, 64 (A) 20 (B) 26 (C) 32 (D) 34",
+  "answer": "C",
+  "status": "verified",
+  "key_idea": "Find the rule. Then use it on the missing number.",
+  "vocab": [
+   {
+    "term": "Pattern",
+    "def": "A pattern is a list that follows a rule."
+   },
+   {
+    "term": "Rule",
+    "def": "A rule says how each number changes."
+   }
+  ],
+  "clues": [
+   {
+    "text": "What number goes on the line in the pattern?",
+    "step": 1
+   },
+   {
+    "text": "1, 2, 4, 8, 16",
+    "step": 2
+   }
+  ],
+  "model": {
+   "type": "sequence",
+   "items": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "16",
+    "?",
+    "64"
+   ],
+   "arrow": "×2",
+   "arrows_after": 4,
+   "result": "32",
+   "caption": "Each jump uses the same rule."
+  },
+  "model_reason": "Look at every jump. Find what repeats.",
+  "trail": [
+   {
+    "label": "Look",
+    "eq": "1→2, 2→4, 4→8, 8→16"
+   },
+   {
+    "label": "Rule",
+    "eq": "Double each number"
+   },
+   {
+    "label": "Apply",
+    "eq": "16 × 2 =",
+    "result": "32"
+   }
+  ],
+  "steps": [
+   "Look at how the numbers grow.",
+   "Each jump doubles: 1, 2, 4, 8, 16.",
+   "Each number doubles.",
+   "Double 16: 16 × 2 = 32.",
+   "Check: 32 × 2 = 64. It fits."
+  ],
+  "why_right": "Double 16 is 32, and double 32 is 64.",
+  "why_not": {
+   "A": "20 is 16 + 4. The pattern doubles.",
+   "B": "26 is 16 + 10. That is not doubling.",
+   "D": "34 is not double 16. Also 34 × 2 = 68."
+  },
+  "check": {
+   "question": "What number goes on the line? 3, 6, 12, 24, _____, 96",
+   "options": {
+    "A": "36",
+    "B": "48",
+    "C": "30",
+    "D": "72"
+   },
+   "answer": "B",
+   "why": "Double 24 is 48, and double 48 is 96."
+  }
+ },
+ "howmanyverticesdoesthispyramidhavea4b5c6d8": {
+  "question": "How many vertices does this pyramid have? (A) 4 (B) 5 (C) 6 (D) 8",
+  "answer": "B",
+  "status": "verified",
+  "key_idea": "Count every corner of a 3-D shape, including the tip.",
+  "vocab": [
+   {
+    "term": "Vertex",
+    "def": "A vertex is a corner where edges meet."
+   },
+   {
+    "term": "Tip",
+    "def": "The tip is the top point of a pyramid."
+   }
+  ],
+  "clues": [
+   {
+    "text": "How many vertices does this pyramid have?",
+    "step": 1
+   }
+  ],
+  "model": {
+   "type": "sum",
+   "parts": [
+    "4 base corners",
+    "1 tip"
+   ],
+   "result": "5"
+  },
+  "model_reason": "Count the base first. Then add the tip.",
+  "trail": [
+   {
+    "label": "Base",
+    "eq": "A square has 4 corners"
+   },
+   {
+    "label": "Tip",
+    "eq": "The top adds 1 corner"
+   },
+   {
+    "label": "Add",
+    "eq": "4 + 1 =",
+    "result": "5"
+   }
+  ],
+  "steps": [
+   "A vertex is a corner.",
+   "The base is a square. It has 4 corners.",
+   "The pointed top is 1 more.",
+   "Add: 4 + 1 = 5."
+  ],
+  "why_right": "4 base corners plus 1 tip makes 5.",
+  "why_not": {
+   "A": "4 counts only the base. The tip is missing.",
+   "C": "6 is the count for a triangular prism.",
+   "D": "8 is the count for a cube."
+  },
+  "interactive": {
+   "type": "tap_to_count_vertices",
+   "eyebrow": "Mystery 1 · Option 2",
+   "title": "Tap each corner to count it.",
+   "definition": "A vertex is a corner where edges meet.",
+   "hint": "Tap all five corners. Start with the base, then count the tip last.",
+   "answer_eyebrow": "You counted",
+   "answer_title": "5 corners",
+   "answer_body": "4 on the base, plus 1 tip."
+  },
+  "check": {
+   "question": "How many vertices does a cube have?",
+   "options": {
+    "A": "6",
+    "B": "8",
+    "C": "12",
+    "D": "4"
+   },
+   "answer": "B",
+   "why": "4 corners on top plus 4 on the bottom makes 8."
+  }
+ }
+}

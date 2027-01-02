@@ -4,48 +4,385 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Q3 Solution</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz@9..144&wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #FAFAFC; color: #1C2140; padding: 2rem 1rem; }
-    main { max-width: 560px; margin: 0 auto; }
-    .eyebrow { font-size: 14px; font-weight: 700; text-transform: uppercase; color: #4B2A8A; margin-bottom: 1rem; letter-spacing: 0.08em; }
-    h1 { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
-    .card { background: white; border: 2px solid #E6E8F2; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
-    .card h2 { font-size: 18px; font-weight: 700; margin-bottom: 1rem; color: #1C2140; }
-    .card p { margin-bottom: 0.75rem; line-height: 1.55; }
-    .correct { background: #EAF7F0; border-color: #8ED3B1; text-align: center; }
-    .correct h2 { font-family: 'Fraunces', serif; font-size: 34px; color: #0F7A52; margin-bottom: 0.5rem; }
-    .correct-badge { color: #0F7A52; font-size: 14px; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.05em; }
-    .back-link { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background: #4B2A8A; color: white; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 14px; text-transform: uppercase; }
-    .back-link:hover { background: #3d1e6d; }
-    .diagram-note { background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; font-size: 14px; color: #92400E; }
-  </style>
+:root {
+  --page:#FAFAFC; --ink:#1C2140; --muted:#4F5675; --border:#E6E8F2;
+  --green:#0F7A52; --green-soft:#EAF7F0; --green-line:#8ED3B1;
+  --pink:#E0467C; --lavender:#4B2A8A; --lavender-soft:#F1ECFB;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Atkinson Hyperlegible',system-ui,sans-serif; font-size:18px; line-height:1.55;
+  background:var(--page); color:var(--ink); padding:2rem 1rem 3rem; }
+main { max-width:560px; margin:0 auto; }
+h1,h2,.display { font-family:'Fraunces',Georgia,serif; font-weight:700; letter-spacing:-0.01em; line-height:1.1; }
+.eyebrow { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;
+  color:var(--lavender); margin-bottom:0.75rem; }
+h1 { font-size:44px; margin-bottom:0.75rem; }
+h1.long { font-size:30px; line-height:1.25; margin-bottom:1.25rem; }
+h2.section { font-size:26px; color:var(--lavender); margin:0 0 0.5rem; }
+.muted { color:var(--muted); }
+.note { border:2px solid var(--border); background:#fff; border-radius:12px; padding:0.9rem 1rem;
+  margin-bottom:1.25rem; color:var(--muted); font-size:16px; }
+.note strong { color:var(--ink); }
+mark.clue { background:none; color:inherit; }
+body[data-step="1"] mark.clue[data-step="1"], body[data-step="2"] mark.clue[data-step="2"],
+body[data-step="3"] mark.clue[data-step="3"] {
+  background:var(--lavender-soft); color:var(--lavender); font-weight:700;
+  border-bottom:3px solid var(--lavender); padding:0 2px; }
+
+/* step pills */
+.pills { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:0.4rem; margin-bottom:0.5rem; }
+.pill { width:100%; min-height:56px; padding:6px 2px; font:inherit; font-size:15px; font-weight:700; color:var(--ink);
+  background:#fff; border:2px solid var(--border); border-radius:12px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.2;
+  transition:background 300ms, border-color 300ms; }
+.pill .state { font-size:14px; font-weight:400; color:var(--muted); }
+.pill[aria-current="step"] { background:var(--lavender-soft); border-color:var(--lavender); color:var(--lavender); }
+.pill.done { border-color:var(--green-line); background:var(--green-soft); }
+.pill:disabled { cursor:not-allowed; opacity:0.6; }
+.counter { font-family:'Fraunces',Georgia,serif; font-weight:700; font-size:24px; margin:0.5rem 0 1rem; }
+
+/* narrator + screens */
+.screen { margin-bottom:1rem; }
+.narrator { background:#fff; border:2px solid var(--border); border-radius:12px; padding:1rem 1.1rem; margin-bottom:1.25rem; }
+.narrator .title { font-family:'Fraunces',Georgia,serif; font-weight:700; font-size:26px; color:var(--lavender); line-height:1.15; }
+.narrator p { margin-top:0.35rem; }
+.narrator .reason { color:var(--muted); }
+dl.vocab { margin-bottom:1rem; }
+dl.vocab dt { font-weight:700; margin-top:0.6rem; }
+dl.vocab dd { color:var(--muted); }
+
+/* models */
+.model { background:#fff; border:2px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:1rem; }
+.model .caption { color:var(--muted); font-size:16px; margin-top:0.75rem; }
+.sum-row { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; font-weight:700; }
+.chipbox { background:var(--lavender-soft); border:2px solid var(--ink); border-radius:12px; padding:0.6rem 0.9rem; }
+.unknown { display:inline-block; min-width:1.6em; text-align:center; color:var(--pink); font-weight:700; }
+.bar { display:flex; gap:3px; margin-top:0.4rem; }
+.bar .seg { flex:1; min-height:44px; display:grid; place-items:center; background:var(--green-soft);
+  border:2px solid var(--green); border-radius:6px; font-weight:700; font-size:16px; }
+.bar-total { font-weight:700; border-bottom:3px solid var(--ink); padding-bottom:0.2rem; }
+.bar-left { margin-top:0.5rem; display:inline-block; background:var(--lavender-soft); border:2px dashed var(--lavender);
+  border-radius:8px; padding:0.3rem 0.7rem; font-weight:700; }
+.blocks { display:flex; flex-wrap:wrap; align-items:flex-end; gap:1.25rem; }
+.rods, .dots { display:flex; gap:0.5rem; align-items:flex-end; }
+.rod { width:18px; height:90px; border:2px solid var(--green); border-radius:4px; background:
+  repeating-linear-gradient(to bottom, var(--green-soft) 0 7px, var(--green-line) 7px 9px); }
+.dot { width:18px; height:18px; border-radius:50%; background:var(--pink); border:2px solid var(--ink); }
+.seq { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; }
+.seq .num { min-width:44px; min-height:44px; padding:0 0.5rem; display:grid; place-items:center; font-weight:700;
+  background:var(--lavender-soft); border:2px solid var(--ink); border-radius:10px; }
+.seq .arr { color:var(--muted); font-weight:700; font-size:16px; }
+.anim { }
+.trail { display:grid; gap:0.6rem; margin-bottom:1rem; }
+.card { border:2px solid var(--border); border-radius:12px; background:#fff; padding:0.7rem 1rem; }
+.card .lab { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--lavender); }
+.card .eq { font-weight:700; }
+
+/* choices and feedback */
+ul.choices { list-style:none; }
+.choice { display:flex; gap:0.9rem; align-items:flex-start; padding:0.8rem 0.9rem;
+  border:2px solid var(--border); border-radius:12px; margin-bottom:0.6rem; background:#fff; }
+.choice.right { border-color:var(--green-line); background:var(--green-soft); }
+.letter { flex:none; width:2.2rem; height:2.2rem; border-radius:50%; background:var(--lavender-soft);
+  color:var(--lavender); font-weight:700; display:grid; place-items:center; }
+.choice.right .letter { background:var(--green); color:#fff; }
+.choice .val { font-weight:700; }
+.choice .why { color:var(--muted); font-size:16px; }
+.choice .tag { color:var(--green); font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; }
+.choice .tag.trap { color:var(--pink); filter:brightness(0.75); }
+button.pick { display:flex; width:100%; text-align:left; font:inherit; color:var(--ink); cursor:pointer; min-height:56px;
+  align-items:center; gap:0.9rem; padding:0.6rem 0.9rem; border:2px solid var(--ink); border-radius:12px;
+  background:var(--lavender-soft); margin-bottom:0.6rem;
+  transition:transform 80ms, box-shadow 250ms, background 300ms; }
+button.pick:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 14px rgba(28,33,64,0.15); }
+button.pick:active:not(:disabled) { transform:scale(0.98); }
+button.pick .letter { background:#fff; }
+button.pick.tried { background:#fff; border-color:var(--border); color:var(--muted); }
+button.pick.right { background:var(--green); border-color:var(--green); color:#fff; }
+button.pick.right .letter { background:#fff; color:var(--green); }
+button.pick .mark { margin-left:auto; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+button.pick:disabled { cursor:default; }
+.feedback { min-height:3.2rem; margin:0.25rem 0 0.75rem; font-weight:700; }
+.feedback .ok { color:var(--green); }
+.feedback .trap { color:var(--ink); }
+.answer-card { background:var(--green-soft); border:2px solid var(--green-line); border-radius:12px;
+  padding:1.5rem; margin:0 0 1.25rem; }
+.answer-card .eyebrow { color:var(--green); margin-bottom:0.25rem; }
+.answer-card .display { font-size:34px; color:var(--green); margin-bottom:0.4rem; }
+details.steps { margin:0 0 1.25rem; }
+details.steps summary { cursor:pointer; font-weight:700; color:var(--lavender); min-height:44px; display:flex; align-items:center; }
+details.steps ol { padding-left:1.5rem; margin-top:0.4rem; }
+details.steps li { margin-bottom:0.5rem; }
+
+/* controls */
+.controls { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin:1.25rem 0 0.5rem; }
+.btn { min-height:48px; min-width:48px; padding:0 1.1rem; font:inherit; font-weight:700; color:var(--ink); background:#fff;
+  border:2px solid var(--ink); border-radius:12px; cursor:pointer; transition:transform 80ms, box-shadow 250ms; }
+.btn.primary { background:var(--green); border-color:var(--green); color:#fff; }
+.btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 14px rgba(28,33,64,0.15); }
+.btn:active:not(:disabled) { transform:scale(0.96); }
+.btn:disabled { opacity:0.45; cursor:not-allowed; }
+.linkbtn { background:none; border:0; color:var(--lavender); font:inherit; font-weight:700; text-decoration:underline;
+  cursor:pointer; min-height:44px; padding:0 0.5rem; }
+.hint { color:var(--muted); min-height:1.6rem; }
+.back-link { display:inline-block; margin-top:1.5rem; color:var(--lavender); font-weight:700; }
+a:focus-visible, button:focus-visible, [role=button]:focus-visible, summary:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+[hidden] { display:none !important; }
+@keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.screen.replay .anim { animation:rise 550ms ease-out both; animation-delay:calc(var(--i, 0) * 120ms); }
+.answer-card { animation:rise 550ms ease-out both; }
+.fall { position:fixed; top:-12px; width:10px; height:14px; z-index:9; pointer-events:none;
+  animation:fall 1600ms ease-in forwards; }
+@keyframes fall { to { transform:translateY(105vh) rotate(540deg); opacity:0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  .fall { display:none !important; }
+}
+@media (max-width:420px) { h1 { font-size:34px; } .pill { font-size:14px; } }
+</style>
 </head>
-<body>
+<body data-step="1">
   <main>
-    <div class="eyebrow">Solution � Question 3</div>
-    <h1>Q3 Solution</h1>
+    <div class="eyebrow">Question 3 · Grade 4</div>
+    <h1 class="long"><mark class="clue" data-step="1">25 can be written as</mark></h1>
+    <p class="note"><strong>Needs review:</strong> A and B both total 25. B is the standard form. Confirm with the answer key.</p>
+    <nav aria-label="Lesson steps"><ol class="pills"><li><button type="button" class="pill" data-step="1">1 Read<span class="state">next</span></button></li><li><button type="button" class="pill" data-step="2">2 Picture<span class="state">next</span></button></li><li><button type="button" class="pill" data-step="3">3 Try<span class="state">next</span></button></li><li><button type="button" class="pill" data-step="4">4 Answer<span class="state">next</span></button></li><li><button type="button" class="pill" data-step="5">5 Check<span class="state">next</span></button></li></ol></nav>
+    <div class="counter" id="step-counter" aria-live="polite">Step 1 of 5</div>
 
-    <div class="card">
-      <h2>Question 3</h2>
-      <p>25 can be written as (A) 1 ten 15 ones (B) 2 tens 5 ones (C) 5 tens 2 ones (D) 3 tens 2 ones</p>
-      <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #E6E8F2; font-size: 14px; color: #4F5675;">
-        <p><strong>A)</strong> 1 ten 15 ones</p><p><strong>B)</strong> 2 tens 5 ones</p><p><strong>C)</strong> 5 tens 2 ones</p><p><strong>D)</strong> 3 tens 2 ones</p>
-      </div>
+    <section class="screen replay" data-step="1" aria-label="Step 1: Read">
+      <div class="narrator"><div class="title">Step 1 of 5 · Read it</div><p>Find what the question asks.</p><p class="reason">Place value: split a number into tens and ones.</p></div>
+      <h2 class="section">Key words</h2>
+      <dl class="vocab"><dt>Tens</dt><dd>A ten is a group of 10.</dd><dt>Ones</dt><dd>Ones are single units.</dd></dl>
+    </section>
+
+    <section class="screen" data-step="2" aria-label="Step 2: Picture" hidden>
+      <div class="narrator"><div class="title">Step 2 of 5 · Picture it</div><p>Look at the picture. Then read the equations.</p><p class="reason">Rods are tens. Dots are ones.</p></div>
+      <div class="model"><div class="blocks" role="img" aria-label="2 tens rods and 5 ones dots"><div class="rods"><span class="rod anim" style="--i:0"></span><span class="rod anim" style="--i:1"></span></div><div class="dots"><span class="dot anim" style="--i:0"></span><span class="dot anim" style="--i:1"></span><span class="dot anim" style="--i:2"></span><span class="dot anim" style="--i:3"></span><span class="dot anim" style="--i:4"></span></div></div><p class="caption">25 drawn as tens rods and ones dots.</p></div>
+      <div class="trail"><div class="card anim" style="--i:0"><div class="lab">Tens</div><div class="eq">2 tens = 20</div></div><div class="card anim" style="--i:1"><div class="lab">Ones</div><div class="eq">5 ones = 5</div></div><div class="card anim" style="--i:2"><div class="lab">So</div><div class="eq">20 + 5 = 25, so 25 is <span class="unknown" data-result="2 tens 5 ones">?</span></div></div></div>
+    </section>
+
+    <section class="screen" data-step="3" aria-label="Step 3: Try" hidden>
+      <div class="narrator"><div class="title">Step 3 of 5 · Your turn</div><p>Pick the answer you think is right.</p><p class="reason">A wrong pick shows you the trap.</p></div>
+      <div id="pick"><button type="button" class="pick" data-label="A" aria-pressed="false"><span class="letter">A</span><span class="val">1 ten 15 ones</span><span class="mark"></span></button><button type="button" class="pick" data-label="B" aria-pressed="false"><span class="letter">B</span><span class="val">2 tens 5 ones</span><span class="mark"></span></button><button type="button" class="pick" data-label="C" aria-pressed="false"><span class="letter">C</span><span class="val">5 tens 2 ones</span><span class="mark"></span></button><button type="button" class="pick" data-label="D" aria-pressed="false"><span class="letter">D</span><span class="val">3 tens 2 ones</span><span class="mark"></span></button></div><div class="feedback" id="pick-feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="screen" data-step="4" aria-label="Step 4: Answer" hidden>
+      <div class="narrator"><div class="title">Step 4 of 5 · The answer</div><p>Here is the answer and why.</p><p class="reason">The 2 is tens and the 5 is ones.</p></div>
+      <section class="answer-card"><div class="eyebrow">Correct answer</div>
+        <div class="display">B: 2 tens 5 ones</div></section>
+      <details class="steps"><summary>See every step</summary><ol><li>The 2 in 25 is in the tens place.</li><li>The 5 is in the ones place.</li><li>2 tens is 20. 5 ones is 5.</li><li>So 25 is 2 tens 5 ones.</li><li>Check: 20 + 5 = 25.</li></ol></details>
+      <h2 class="section">Every choice</h2>
+      <ul class="choices"><li class="choice"><span class="letter">A</span><div><div class="tag trap">Common mistake</div><div class="val">1 ten 15 ones</div><div class="why">1 ten 15 ones also totals 25. But 15 ones hides another ten.</div></div></li><li class="choice right"><span class="letter">B</span><div><div class="tag">Correct answer</div><div class="val">2 tens 5 ones</div><div class="why">The 2 is tens and the 5 is ones.</div></div></li><li class="choice"><span class="letter">C</span><div><div class="tag trap">Common mistake</div><div class="val">5 tens 2 ones</div><div class="why">5 tens 2 ones is 52. The digits swapped.</div></div></li><li class="choice"><span class="letter">D</span><div><div class="tag trap">Common mistake</div><div class="val">3 tens 2 ones</div><div class="why">3 tens 2 ones is 32.</div></div></li></ul>
+    </section>
+
+    <section class="screen" data-step="5" aria-label="Step 5: Check" hidden>
+      <div class="narrator"><div class="title">Step 5 of 5 · Check</div><p>Try one more. Use the same idea.</p><p class="reason">Then you are done.</p></div>
+      <p><strong>Which shows 47 as tens and ones?</strong></p>
+      <div id="check"><button type="button" class="pick" data-label="A" aria-pressed="false"><span class="letter">A</span><span class="val">7 tens 4 ones</span><span class="mark"></span></button><button type="button" class="pick" data-label="B" aria-pressed="false"><span class="letter">B</span><span class="val">4 tens 7 ones</span><span class="mark"></span></button><button type="button" class="pick" data-label="C" aria-pressed="false"><span class="letter">C</span><span class="val">47 tens</span><span class="mark"></span></button><button type="button" class="pick" data-label="D" aria-pressed="false"><span class="letter">D</span><span class="val">3 tens 4 ones</span><span class="mark"></span></button></div>
+      <div class="feedback" id="check-feedback" aria-live="polite"></div>
+    </section>
+
+    <div class="controls">
+      <button type="button" class="btn" id="back">Back</button>
+      <button type="button" class="btn primary" id="next">Next</button>
+      <button type="button" class="btn" id="play" aria-pressed="false">Play</button>
+      <button type="button" class="linkbtn" id="replay">Replay this step</button>
+      <button type="button" class="linkbtn" id="reset" hidden>Reset</button>
     </div>
-
-    
-
-    <div class="card correct">
-      <div class="correct-badge">Correct Answer</div>
-      <h2>C: 5 tens 2 ones</h2>
-      <p style="margin-top: 1rem; font-size: 14px; color: #1C2140;">Review the question above and select this answer.</p>
-    </div>
-
+    <p class="hint" id="hint" aria-live="polite"></p>
     <a href="index.html" class="back-link">Back to Question Bank</a>
   </main>
+  <script type="application/json" id="lesson-data">{"mode": "pick", "answer": "B", "whyNot": {"A": "1 ten 15 ones also totals 25. But 15 ones hides another ten.", "C": "5 tens 2 ones is 52. The digits swapped.", "D": "3 tens 2 ones is 32."}, "check": {"answer": "B", "why": "The 4 is tens. The 7 is ones."}}</script>
+  <script>
+(function () {
+  var data = JSON.parse(document.getElementById('lesson-data').textContent);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var state = { step: 1, solved: false, tried: {}, order: [], checkTried: {}, checkDone: false,
+                confettiDone: false, playing: false, timer: null };
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var screens = $$('.screen'), pills = $$('.pill');
+  var back = $('#back'), next = $('#next'), play = $('#play'), replay = $('#replay'), reset = $('#reset');
+  var hint = $('#hint'), counter = $('#step-counter');
+  var TOTAL = 5;
+
+  function maxStep() { return state.solved ? TOTAL : 3; }
+  function dirty() {
+    return state.step > 1 || state.solved || state.order.length > 0 ||
+      Object.keys(state.tried).length > 0 || Object.keys(state.checkTried).length > 0;
+  }
+
+  function render() {
+    document.body.setAttribute('data-step', String(state.step));
+    screens.forEach(function (s) { s.hidden = Number(s.dataset.step) !== state.step; });
+    pills.forEach(function (p) {
+      var n = Number(p.dataset.step);
+      var st = n < state.step ? 'done' : (n === state.step ? 'current' : 'next');
+      p.classList.toggle('done', st === 'done');
+      if (st === 'current') { p.setAttribute('aria-current', 'step'); } else { p.removeAttribute('aria-current'); }
+      p.disabled = n > maxStep();
+      p.querySelector('.state').textContent = st === 'done' ? 'done' : (st === 'current' ? 'now' : 'next');
+    });
+    counter.textContent = 'Step ' + state.step + ' of ' + TOTAL;
+    back.disabled = state.step === 1;
+    next.disabled = state.step >= maxStep();
+    play.hidden = state.step >= 3;
+    play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
+    play.textContent = state.playing ? 'Stop' : 'Play';
+    reset.hidden = !dirty();
+    if (state.step === 3 && !state.solved) {
+      hint.textContent = data.mode === 'tap' ? 'Tap all five corners to go on.' : 'Pick an answer to go on.';
+    } else if (state.step === TOTAL) {
+      hint.textContent = state.checkDone ? 'That is the end of this lesson.' : 'Pick an answer to finish.';
+    } else if (state.step === 3) {
+      hint.textContent = 'Press Next to see the answer.';
+    } else {
+      hint.textContent = '';
+    }
+    $$('.unknown').forEach(function (u) { u.textContent = state.solved ? u.dataset.result : '?'; });
+    renderPick('#pick', state.tried, data.answer, data.whyNot, state.solved, '#pick-feedback');
+    renderPick('#check', state.checkTried, data.check.answer, null, state.checkDone, '#check-feedback');
+    if (data.mode === 'tap') { renderTap(); }
+  }
+
+  function renderPick(sel, tried, answer, whyNot, done, fbSel) {
+    var box = $(sel);
+    if (!box) { return; }
+    var fb = $(fbSel);
+    $$(sel + ' button.pick').forEach(function (b) {
+      var l = b.dataset.label, t = !!tried[l];
+      b.classList.toggle('tried', t && l !== answer);
+      b.classList.toggle('right', t && l === answer);
+      b.disabled = t || done;
+      b.setAttribute('aria-pressed', t ? 'true' : 'false');
+      b.querySelector('.mark').textContent = t ? (l === answer ? 'Right' : 'Not this') : '';
+    });
+    fb.textContent = '';
+    if (tried.__last) {
+      var l = tried.__last, span = document.createElement('span');
+      if (l === answer) {
+        span.className = 'ok';
+        span.textContent = 'Yes, ' + l + ' is right. ' + (whyNot ? 'Press Next to see why.' : data.check.why);
+      } else {
+        span.className = 'trap';
+        span.textContent = 'Not ' + l + '. ' + (whyNot ? whyNot[l] : 'Try again.');
+      }
+      fb.appendChild(span);
+    }
+  }
+
+  function renderTap() {
+    var corners = $$('.corner'), chips = $$('.chip');
+    corners.forEach(function (c) {
+      var i = Number(c.dataset.i), pos = state.order.indexOf(i);
+      c.classList.toggle('on', pos > -1);
+      c.setAttribute('aria-pressed', pos > -1 ? 'true' : 'false');
+      c.querySelector('text').textContent = pos > -1 ? String(pos + 1) : '';
+    });
+    chips.forEach(function (c) {
+      var i = Number(c.dataset.i), pos = state.order.indexOf(i);
+      c.setAttribute('aria-pressed', pos > -1 ? 'true' : 'false');
+      c.textContent = (pos > -1 ? (pos + 1) + ' \u00b7 ' : '') + c.dataset.label;
+    });
+    $('#tap-count').textContent = state.order.length + ' of 5 counted';
+    $('#tap-start-over').hidden = state.order.length === 0;
+    $('#tap-hint').hidden = state.solved;
+    $('#tap-answer').hidden = !state.solved;
+  }
+
+  function go(n) {
+    n = Math.max(1, Math.min(n, maxStep()));
+    if (n === state.step) { return; }
+    state.step = n;
+    render();
+    replayStep();
+  }
+  function replayStep() {
+    var s = $('.screen[data-step="' + state.step + '"]');
+    s.classList.remove('replay');
+    void s.offsetWidth;
+    s.classList.add('replay');
+  }
+  function pick(label) {
+    if (state.tried[label] || state.solved) { return; }
+    state.tried[label] = true; state.tried.__last = label;
+    if (label === data.answer) { state.solved = true; }
+    render();
+  }
+  function checkPick(label) {
+    if (state.checkTried[label] || state.checkDone) { return; }
+    state.checkTried[label] = true; state.checkTried.__last = label;
+    if (label === data.check.answer) { state.checkDone = true; confetti(); }
+    render();
+  }
+  function tap(i) {
+    if (state.order.indexOf(i) !== -1) { return; }
+    state.order = state.order.concat(i);
+    if (state.order.length === 5) { state.solved = true; }
+    render();
+  }
+  function confetti() {
+    if (reduce || state.confettiDone) { return; }
+    state.confettiDone = true;
+    var colours = ['#0F7A52', '#E0467C', '#4B2A8A', '#8ED3B1'];
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement('span');
+      s.className = 'fall'; s.setAttribute('aria-hidden', 'true');
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.background = colours[i % colours.length];
+      s.style.animationDelay = (Math.random() * 400) + 'ms';
+      document.body.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 2400); })(s);
+    }
+  }
+
+  function stopPlay() { state.playing = false; clearTimeout(state.timer); state.timer = null; render(); }
+  function advance() {
+    if (!state.playing) { return; }
+    state.step += 1; render(); replayStep();
+    if (state.step >= 3) { state.playing = false; render(); hint.textContent = 'Paused. Your turn now.'; return; }
+    state.timer = setTimeout(advance, 3500);
+  }
+  function startPlay() {
+    state.playing = true; render();
+    state.timer = setTimeout(advance, 3500);
+  }
+
+  $$('#pick button.pick').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.label); }); });
+  $$('#check button.pick').forEach(function (b) { b.addEventListener('click', function () { checkPick(b.dataset.label); }); });
+  $$('.corner').forEach(function (c) {
+    c.addEventListener('click', function () { tap(Number(c.dataset.i)); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(Number(c.dataset.i)); }
+    });
+  });
+  $$('.chip').forEach(function (c) { c.addEventListener('click', function () { tap(Number(c.dataset.i)); }); });
+  var startOver = $('#tap-start-over');
+  if (startOver) { startOver.addEventListener('click', function () { state.order = []; state.solved = false; render(); }); }
+  pills.forEach(function (p) { p.addEventListener('click', function () { go(Number(p.dataset.step)); }); });
+  back.addEventListener('click', function () { go(state.step - 1); });
+  next.addEventListener('click', function () { go(state.step + 1); });
+  replay.addEventListener('click', replayStep);
+  play.addEventListener('click', function () { if (state.playing) { stopPlay(); } else { startPlay(); } });
+  reset.addEventListener('click', function () {
+    clearTimeout(state.timer);
+    state = { step: 1, solved: false, tried: {}, order: [], checkTried: {}, checkDone: false,
+              confettiDone: state.confettiDone, playing: false, timer: null };
+    render(); replayStep();
+  });
+  document.addEventListener('click', function (e) { if (state.playing && e.target !== play) { stopPlay(); } });
+  document.addEventListener('keydown', function (e) {
+    if (state.playing) { stopPlay(); }
+    var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'select' || tag === 'textarea' || (t && t.getAttribute && t.getAttribute('role') === 'slider')) { return; }
+    if (e.altKey || e.ctrlKey || e.metaKey) { return; }
+    if (e.key === 'ArrowRight') { go(state.step + 1); }
+    if (e.key === 'ArrowLeft') { go(state.step - 1); }
+  });
+  render();
+})();
+</script>
 </body>
 </html>

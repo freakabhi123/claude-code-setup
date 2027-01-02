@@ -16,13 +16,16 @@ src/
 ├── question_classifier.py     # Classify questions by grade, subject, topic, difficulty (Lab 5)
 ├── question_validator.py      # QA against source PDFs, flag uncertain results
 ├── animation_generator.py     # Structured questions → SVG animation instructions
-├── solution_generator.py      # Generate solution HTML page for each question
+├── solution_generator.py      # Render worked-solution HTML from data/solutions_content.json
 ├── question_bank_connector.py # MCP server exposing question bank to agents (Lab 6)
 ├── refine_agent.py            # Autonomous agent for improving classifications (Lab 6)
 ├── plugin_registry.py         # Plugin system and registry (Lab 7)
 ├── refinement_plugins.py      # Concrete plugin implementations (Lab 7)
 ├── headless_runner.py         # CLI entry point for headless batch execution (Lab 7)
 └── utils.py                   # Common parsing, JSON schema, logging
+
+data/
+└── solutions_content.json # Verified answers + step-by-step explanations, keyed by question text
 
 input/                     # Exam PDFs (never modified)
 output/
@@ -55,7 +58,7 @@ tests/
 python src/pdf_extractor.py input/sample_input_grade4_math_with_diagram.pdf
 python src/question_validator.py output/questions.json --source input/sample_input_grade4_math_with_diagram.pdf
 python src/animation_generator.py output/questions.json
-python src/solution_generator.py output/questions.json
+python src/solution_generator.py output/questions.json   # exit 2 => author missing content (see "Solution content rule")
 
 # Individual Lab Commands
 python src/pdf_extractor.py input/sample_input_grade4_math_with_diagram.pdf      # Lab 2: Extract
@@ -82,6 +85,7 @@ Each lab introduces one Claude Code concept + one implementation task:
 - **Lab 5:** Git worktrees, subagent-driven refactoring, question classification (done)
 - **Lab 6:** MCP configuration, Agent SDK integration for autonomous refinement (done)
 - **Lab 7:** Headless execution, plugin architecture for batch processing (done)
+- **Labs 10-16:** planned, see `docs/ROADMAP.md` (quality gates, MCP registration, batch, explainer skill, app integration, Agent SDK, plugin)
 
 ## JSON Question Schema (Lab 1 Design)
 
@@ -163,6 +167,17 @@ Each question is automatically classified by:
   - 0.8-1.0: High confidence (grade, subject, topic detected)
   - 0.4-0.7: Medium confidence (some fields uncertain)
   - 0.0-0.3: Low confidence (multiple unknowns, needs review)
+
+## Solution content rule
+
+Solution pages must teach how to solve the question, not just state the answer.
+
+- Answers and explanations live in `data/solutions_content.json` (key = question text, so it works for any PDF). Each entry has `answer`, `key_idea`, `steps`, `why_not` per wrong option, and `status` (`verified` or `needs_review`).
+- `solution_generator.py` never guesses. A question with no entry gets a "Solution pending" page with no answer, is listed in `output/solutions_missing.md`, and the script exits with code 2.
+- **After every extraction of a new PDF:** run the generator; if it reports missing content, use the `author-solutions` skill (`.claude/skills/author-solutions/`) to solve each question, add entries, and re-run until exit code 0.
+- Solve each question by working it out. If it depends on a diagram or garbled symbols that did not extract, mark `needs_review` with `answer: null` instead of guessing.
+- Page design follows `docs/option-2-design-spec.md` (palette tokens, Fraunces + Atkinson Hyperlegible, 560 px column, reduced-motion, focus rings). An entry with an `interactive` block (`tap_to_count_vertices`) renders the spec's tap-to-count page; all other questions get the standard worked page in the same style.
+- `pytest tests/test_solution_generator.py -v` checks entries are well formed and spot-checks known answers.
 
 ## Key Files to Know
 
